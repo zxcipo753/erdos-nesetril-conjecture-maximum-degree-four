@@ -106,7 +106,9 @@ Hor\'ak, Qing, and Trotter~\cite{horak} proved the bound of ten for
 cubic graphs. At maximum degree four, Cranston~\cite{cranston} proved
 that 22 colors suffice, and Huang, Santana, and Yu~\cite{huang}
 reduced the bound to 21. Theorem~\ref{thm:main} gives the conjectured
-twenty.
+twenty. Mao~\cite{mao} reduced the problem to \(20\)-coloring the subgraph
+of \(J(G)\) induced by edges lying in no triangle. In
+Section~\ref{sec:triangles} we show how to extend any such coloring.
 
 For large maximum degree, the study of sparse neighborhoods in the
 conflict graph led to a succession of bounds by Molloy and
@@ -459,7 +461,7 @@ namely its edge opposite \(e\). Thus
                         d_{J(G)}(e)\le 24-s_G(e).
 \end{equation}
 
-\subsection{Restoring triangular sites}
+\subsection{Restoring triangular sites}\label{sec:triangles}
 
 We use Hall's criterion~\cite{hall} for finite lists. A family
 admits distinct representatives if and only if the union of every
@@ -473,6 +475,18 @@ matching would increase its size. Otherwise every reached element
 is matched to a different reached list other than the starting
 one. The reached elements form the union of the reached lists,
 contradicting the assumed inequality.
+
+For \(\Delta(G)\le 4\), Mao~\cite[Theorem~11.39 and Corollary~11.40]{mao}
+proved that a \(20\)-critical edge set contains no triangular edge.
+Here \(20\)-critical means inclusion-minimal among sets \(F\) for
+which \(J(G)[F]\) is not \(20\)-colorable. Thus it suffices to color
+the induced conflict graph on the nontriangular sites.
+Schubr~\cite{schubr} used this reduction for theta and cactus cores
+and for claw-free hosts, and gave an independent \(17\)-color form
+via degree-choosability. The polynomial-time restoration in
+Section~\ref{sec:algorithm} must preserve the colors already assigned
+to the nontriangular sites. We give a self-contained proof of this
+extension property using Hall's criterion.
 
 We claim that any strong \(20\)-coloring of the nontriangular sites
 extends over all triangular sites. Partition the latter into classes
@@ -1155,6 +1169,32 @@ and \(\Delta\le 24\). Strict lexicographic descent allows at
 most \((K+1)^2\) attempts per insertion. This proves the
 polynomial bound without requiring a search over all cliques.
 
+The routine \texttt{one\_tree} in \texttt{verify.py} uses two
+shortcuts. In a tight group \(B\) that cannot absorb \(x\), let
+\(W\) be the vertex set of the component containing both neighbors
+of \(x\) in \(B\). In \(H[W\cup\{x\}]\), start from \(x\) along
+either incident edge and continue through vertices of degree two
+without backtracking. Every shortest odd cycle through \(x\) must
+follow this segment. A return to \(x\) exhausts the component,
+certifying an isolated odd cycle. Otherwise fix any such shortest
+cycle. Since it is induced, the first vertex \(u\) of degree at
+least three has a neighbor in \(B\) off the cycle. Each preceding
+exchange replaces one leaf by another, preserving the component's
+order and edge count and hence \(\Phi\). By the calculation in
+Lemma~\ref{lem:rotation}, the exchange at \(u\) strictly decreases
+\(\Phi\) lexicographically. The exchanges telescope to replacing
+\(u\) by \(x\) in \(B\), with \(u\) as the new hole.
+
+For \eqref{eq:transfer}, take a test with hole \(y\) at which \(P\)
+is tight, put \(S=P\cup\{y\}\), and fix \(x\in X_P\setminus S\).
+The rotations give exactly the occupied sets \(P'=S\setminus\{u\}\)
+for \(u\in S\), with \(u=y\) giving the identity. By Property~1,
+\(x\) retains at least one neighbor in \(P\). Thus
+\(\min_{P'}|N_H(x)\cap P'|=|N_H(x)\cap S|-1\), attained by deleting
+any \(u\in N_H(x)\cap S\). Hence \eqref{eq:transfer} fails exactly
+when \(|N_H(x)\cap S|\le 2\). In that case rotating out any such
+\(u\) and transferring \(x\) decreases the first coordinate by two.
+
 \subsection{Constructing the strong edge coloring}
 
 Form \(J(G)\) and set aside its triangular sites. Repeatedly set
@@ -1625,8 +1665,9 @@ Appendix~\ref{app:search} and both coefficient calculations of
 Appendix~\ref{app:polynomial}. It rejects all 77 negative controls
 \texttt{NC01}--\texttt{NC77} with their prescribed diagnostics.
 
-The built-in construction tests include three- and four-row hosts
-requiring one or two repetitions. In separate tests,
+The built-in construction tests exercise the one-repeat branch for
+three and four rows and the two-repeat branch for four rows.
+In separate tests,
 \texttt{strong\_coloring(n, edges)} was run on all \(28{,}549\)
 labeled simple graphs of maximum degree at most four on zero
 through six vertices and on \(2{,}476\) structured survey inputs.
@@ -1715,6 +1756,12 @@ E.~Hurley, R.~de Joannis de Verclos, and R.~J. Kang,
 \emph{An improved procedure for colouring graphs of bounded local density},
 Adv. Combin. \textbf{2022} (2022), Paper No.~7, 33~pp.
 
+\bibitem{mao}
+C.~Mao,
+\emph{Strong edge colouring for maximum-degree-four graphs},
+research archive, October 2026,
+\url{https://github.com/congyuemao/strong-edge-colouring-research}.
+
 \bibitem{molloy}
 M.~Molloy and B.~Reed,
 \emph{A bound on the strong chromatic index of a graph},
@@ -1733,6 +1780,12 @@ Q.~Peng and P.~Wu,
 exact parity-sharp strong edge coloring, reciprocal strong clique
 inequality, and induced five-cycles},
 \mbox{Zenodo}, December 2026. \doi{10.5281/zenodo.25149045}.
+
+\bibitem{schubr}
+S.~Schubr,
+\emph{Strong 20-edge-colourings of graphs of maximum degree four:
+theta and cactus cores, a triangle criterion and claw-free graphs},\newline
+\mbox{Zenodo}, December 2026. \doi{10.5281/zenodo.24802844}.
 
 \end{thebibliography}
 

@@ -2,9 +2,14 @@ cff-version: 1.2.0
 message: "Please cite the preprint in preferred-citation when using this work."
 type: software
 title: "Proof of the Erdős–Nešetřil Conjecture at Maximum Degree Four"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-14"
 repository-code: "https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four"
+url: "https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four/releases/tag/v1.1.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25164230"
+    description: "Zenodo concept DOI for all releases"
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -40,7 +45,9 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  version: "1.0.0"
+  version: "1.1.0"
   date-released: "2026-12-14"
+  doi: "10.5281/zenodo.25164230"
+  url: "https://doi.org/10.5281/zenodo.25164230"
   license: CC-BY-4.0
   filename: "main.pdf"

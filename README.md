@@ -1,7 +1,7 @@
 # Proof of the Erdős–Nešetřil Conjecture at Maximum Degree Four
 
-**Peiwei Wu and Qian Peng** · Version 1.0.0 · December 14, 2026  
-[Release v1.0.0](https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four/releases/tag/v1.0.0) · [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Supplementary Python program](verify.py)
+**Peiwei Wu and Qian Peng** · Version 1.1.0 · December 14, 2026  
+[Release v1.1.0](https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four/releases/tag/v1.1.0) · [Zenodo concept DOI 10.5281/zenodo.25164230](https://doi.org/10.5281/zenodo.25164230) · [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Supplementary Python program](verify.py)
 
 ## Main results
 
@@ -12,7 +12,7 @@
 ## Proof overview
 
 1. **Moving bipartite groups and even-tree potential (Theorem 2).** Partition the vertices outside a hole $x$ into $t$ bipartite groups, lexicographically minimizing $\bigl(\sum_B (e(B) + b(B)),\, \sum_B e(B)\bigr)$, where $e(B)$ counts induced edges and $b(B)$ counts even-order tree components. Every tight group yields an isolated induced odd cycle through the hole (Lemma 3). Expanding each recorded even path from its first tight witness builds a finite tree of distinct holes; a transfer inequality forces each external eligible hole of a path of even order $r \ge 4$ to attach to three consecutive cycle vertices, double-covering the eligible holes by $r+1$ cliques of weight at most $8/5$ each, so $p(X_P) \le \frac{r+1}{2}\cdot\frac{8}{5} \le r$ (and $p(X_P) \le \frac{8}{5} < 2$ for $r = 2$).
-2. **Host reductions (Lemmas 4–5).** On a vertex-minimal (edge-maximal tie-break) counterexample $G$, coloring extends over all triangular sites via Hall's criterion, and a minimal induced non-$20$-colorable conflict subgraph $H \subseteq J(G)$ on nontriangular sites forces $G$ to be $4$-regular with vertex-disjoint triangles avoiding all four-cycles. Lemma 4 excludes $K_{2,3}$ via an auxiliary edge for $k = 3$, Hall bounds, and a weighted clique-counting repetition inequality. Lemma 5 excludes triangles in the common-neighbor graphs $S_v$ via a $10$-edge patch with conflict graph $K_{10} - 3K_2$.
+2. **Host reductions (Lemmas 4–5).** On a vertex-minimal (edge-maximal tie-break) counterexample $G$, any strong $20$-coloring of the nontriangular sites extends over all triangular sites via Hall's criterion, and a minimal induced non-$20$-colorable conflict subgraph $H \subseteq J(G)$ on nontriangular sites forces $G$ to be $4$-regular with vertex-disjoint triangles avoiding all four-cycles. Lemma 4 excludes $K_{2,3}$ via an auxiliary edge for $k = 3$, Hall bounds, and a weighted clique-counting repetition inequality. Lemma 5 excludes triangles in the common-neighbor graphs $S_v$ via a $10$-edge patch with conflict graph $K_{10} - 3K_2$.
 3. **Clique weight closure.** Every clique $Q$ in $H$ satisfies $|Q| \le 10$ with at most $7$ sites of full conflict degree $24$, yielding
    $$p_H(Q) \le \frac{7}{6} + \frac{3}{7} = \frac{67}{42} = \frac{8}{5} - \frac{1}{210} < \frac{8}{5},$$
    contradicting Theorem 2.
