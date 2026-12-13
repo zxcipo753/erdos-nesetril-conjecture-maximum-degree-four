@@ -1,0 +1,1739 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1.1in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,array,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Proof of the Erd\H{o}s--Ne\v{s}et\v{r}il Conjecture at Maximum Degree Four},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  bookmarksnumbered=true
+}
+
+\allowdisplaybreaks[1]
+\emergencystretch=1.4em
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\setlist[enumerate]{leftmargin=*,itemsep=.35em,topsep=.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Peiwei Wu and Qian Peng}
+\fancyhead[R]{\small Erd\H{o}s--Ne\v{s}et\v{r}il conjecture at maximum degree four}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\theproposition}{\Alph{proposition}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title{Proof of the Erd\H{o}s--Ne\v{s}et\v{r}il Conjecture\\at Maximum Degree Four}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every finite simple graph of maximum degree at most four
+has a strong edge coloring with twenty colors. The bound is sharp, and
+the proof gives a polynomial-time algorithm. We first prove a coloring
+criterion for an arbitrary graph of maximum degree less than \(3t\).
+If the sum of \(1/(3t-d(z))\) over each clique is at most \(8/5\), then
+\(2t\) colors suffice. The proof moves an uncolored vertex through
+bipartite parts and bounds the total weight of the vertices that can
+use the same path. For \(t=10\), we apply the criterion to an induced
+subgraph of the square of a line graph. In a minimal counterexample
+each clique there has at most ten vertices, at most seven of degree
+twenty-four. This gives a weight bound of \(67/42\). The proof requires
+no computer search.
+\end{abstract}
+
+\section{Introduction}
+
+Two distinct edges of a graph \(G\) \emph{conflict} if they share a
+vertex or if an edge of \(G\) joins their endpoint sets. A \emph{strong
+edge coloring} gives conflicting edges different colors. Equivalently,
+each color class is an induced matching. The \emph{conflict graph}
+\(J(G)=L(G)^2\) has the edges of \(G\) as vertices, with adjacency
+given by conflict. We call its vertices \emph{sites} and call \(G\)
+the \emph{host}. The strong chromatic index is
+\(\chi'_s(G)=\chi(J(G))\).
+
+Throughout, graphs are finite and simple. A \emph{square} is any
+four-cycle in the host, with or without chords. For a set \(U\) of
+sites we always use the induced subgraph \(J(G)[U]\). In particular,
+an edge outside \(U\) can still serve as a connector between two
+sites of \(U\). For any graph \(H\) we write
+\(H-T=H[V(H)\setminus T]\), allowing \(T\) to contain elements
+outside \(V(H)\), and write \(H-x\) for \(H-\{x\}\).
+
+\begin{theorem}\label{thm:main}
+Every finite simple graph \(G\) with \(\Delta(G)\le 4\) satisfies
+\(\chi'_s(G)\le 20\). Equality holds for the pentagon blowup
+\(C_5[I_2]\). A strong \(20\)-edge coloring of \(G\) can be constructed
+in polynomial time.
+\end{theorem}
+
+There are no girth, density, bipartiteness, or connectivity assumptions.
+For sharpness, replace each vertex of a pentagon by an independent
+pair and each link by a \(K_{2,2}\) between the corresponding pairs.
+The resulting graph is quartic and has twenty edges. Two edges on the
+same link or on consecutive links conflict by completeness between
+successive pairs. For disjoint links of the pentagon, a third link
+joins an end of one to an end of the other. Its \(K_{2,2}\) supplies
+a connector for every choice of the two edges. Thus the twenty
+sites form a clique.
+
+\subsection{The degree-four problem}
+
+The conjecture of Erd\H{o}s and Ne\v{s}et\v{r}il
+\cite{erdos,erdos-nesetril} asserts that a graph of maximum degree
+\(\Delta\) satisfies
+\[
+ \chi'_s(G)\le
+ \begin{cases}
+    5\Delta^2/4, & \Delta\text{ even},\\
+    (5\Delta^2-2\Delta+1)/4, & \Delta\text{ odd}.
+ \end{cases}
+\]
+For the related problem of partitioning the edges of a bipartite
+graph into induced matchings, see Faudree, Gy\'arf\'as, Schelp, and
+Tuza~\cite{faudree}. Andersen~\cite{andersen} and, independently,
+Hor\'ak, Qing, and Trotter~\cite{horak} proved the bound of ten for
+cubic graphs. At maximum degree four, Cranston~\cite{cranston} proved
+that 22 colors suffice, and Huang, Santana, and Yu~\cite{huang}
+reduced the bound to 21. Theorem~\ref{thm:main} gives the conjectured
+twenty.
+
+For large maximum degree, the study of sparse neighborhoods in the
+conflict graph led to a succession of bounds by Molloy and
+Reed~\cite{molloy}, Bruhn and Joos~\cite{bruhn}, Bonamy, Perrett, and
+Postle~\cite{bonamy}, and Hurley, de Joannis de Verclos, and
+Kang~\cite{hurley}. The large-degree case and a reciprocal inequality
+for strong cliques are treated by Peng and Wu~\cite{peng-wu}.
+Here the difficulty is already visible at one edge. Its site can
+have 24 neighbors, four more than the number of colors available.
+On the other hand, a square through that edge uses up two incidences
+to produce just one neighbor. The criterion below lets us exploit
+this loss precisely where many conflicts are needed to form a clique.
+
+\subsection{A coloring criterion}
+
+Let \(t\ge 1\) be an integer. For a graph \(D\) with
+\(\Delta(D)<3t\), define the reciprocal degree weights
+\[
+ p_{D,t}(z)=\frac{1}{3t-d_D(z)},\qquad
+ p_{D,t}(U)=\sum_{z\in U}p_{D,t}(z)
+ \quad (U\subseteq V(D)).
+\]
+
+\begin{theorem}[General \(2t\)-coloring criterion]\label{thm:criterion}
+Let \(t\ge 1\) be an integer and let \(D\) be a finite simple graph
+with \(\Delta(D)<3t\). If \(p_{D,t}(Q)\le 8/5\) for every clique
+\(Q\) of \(D\), then \(\chi(D)\le 2t\).
+\end{theorem}
+
+In particular, for \(t=10\) and \(\Delta(D)\le 24\), writing
+\(p_D=p_{D,10}\), we obtain
+\[
+ p_D(z)=\frac{1}{30-d_D(z)},\qquad
+ \max_{Q\text{ a clique of }D}p_D(Q)\le\frac85
+ \quad\Longrightarrow\quad \chi(D)\le 20.
+\]
+Thus a large clique obstructs this argument only if sufficiently
+many of its vertices also have large degree.
+
+Our starting point is the partition method of
+Mozhan~\cite{mozhan}, developed further by Cranston and
+Rabern~\cite{cranston-rabern}. One sets aside a vertex and moves it
+between parts of prescribed chromatic number, following the
+components in which these moves take place. With at least three
+colors per part, a tight regular obstruction to coloring can be
+forced to be a clique. We use two colors per part. This gives many
+parts with just two neighbors of the uncolored vertex, but the
+corresponding obstruction can be an odd cycle of arbitrary length.
+We count even-order tree components in the quantity minimized by
+the partition. This permits a comparison of different uses of the
+same path. We then expand a tree of states from just one witness
+per path, while counting every state in which the path is tight.
+
+Section~\ref{sec:criterion} proves Theorem~\ref{thm:criterion}.
+Section~\ref{sec:reductions} reduces the host to a form in which
+squares restrict the structure of a clique. Section~\ref{sec:cliques}
+proves the clique bounds and finishes the coloring argument.
+Section~\ref{sec:algorithm} gives the algorithms. All these arguments
+are by hand. Appendix~\ref{app:search} gives an independent
+computer-checked route to the weight bound, and
+Appendix~\ref{app:polynomial} gives an algebraic alternative for a
+local list-coloring step.
+
+\section{Proof of Theorem 2}\label{sec:criterion}
+
+A \(2t\)-coloring is equivalent to a partition into \(t\) bipartite
+groups, allowing empty groups. In one direction, group the colors in
+pairs. In the other, use a separate pair of colors on each group.
+Suppose that \(D\) satisfies the hypotheses of
+Theorem~\ref{thm:criterion} and has no such coloring. Choose an
+induced subgraph \(H\) of minimum order with no \(2t\)-coloring.
+For \(z\in V(H)\), we have \(d_H(z)\le d_D(z)<3t\), so
+\(p_{H,t}(z)\le p_{D,t}(z)\). Every clique of \(H\) is a clique of
+\(D\), and hence still has weight at most \(8/5\). In this section
+write \(p=p_{H,t}\).
+
+\subsection{Tight groups and rotations}
+
+For every \(x\in V(H)\), a coloring of \(H-x\) gives a partition
+of \(V(H)\setminus\{x\}\) into \(t\) ordered groups, each inducing a
+bipartite graph. Such a partition, together with its \emph{hole}
+\(x\), is a \emph{state}. For a group \(B\) let \(e(B)=|E(H[B])|\)
+and let \(b(B)\) count the components of \(H[B]\) that are trees of
+even order. Over all states, allowing the hole to vary, minimize
+lexicographically the pair
+\[
+ \Phi=\left(\sum_B\bigl(e(B)+b(B)\bigr),\ \sum_B e(B)\right).
+\]
+The term \(b(B)\) anticipates a move between groups. If a new vertex
+attaches by one edge to each of several even-order trees, it joins
+them into a tree of odd order. The decrease in \(b(B)\) then pays
+exactly for the added edges.
+
+In any state every group contains at least two neighbors of \(x\).
+Otherwise it could absorb \(x\) while remaining bipartite, giving
+the desired coloring. Call a group \emph{tight} if it contains
+exactly two neighbors of \(x\). If \(a\) groups are tight, then
+\[
+ d_H(x)\ge 2a+3(t-a)=3t-a,\qquad
+ a\ge 3t-d_H(x)\ge 1.
+\]
+In the application with \(t=10\) and maximum degree at most \(24\)
+we have \(a\ge 6\). In general \(a\,p(x)\ge 1\), so a count over
+all the tight groups gives weight at least one to the hole.
+
+\begin{lemma}[Tight groups give isolated induced odd cycles]\label{lem:rotation}
+In a minimizing state with hole \(x\) and tight group \(B\), the
+component of \(x\) in \(H[B\cup\{x\}]\) is an induced odd cycle.
+Making any vertex of that cycle the hole and placing all its other
+vertices in \(B\) gives another minimizing state.
+\end{lemma}
+
+\begin{proof}
+The graph \(H[B\cup\{x\}]\) fails to be bipartite, so it contains
+an odd cycle. Indeed, in a connected graph with no odd cycle one
+can bipartition the vertices by distance parity from a fixed root.
+An edge between vertices of like parity, together with their path
+in a breadth-first tree, would give an odd cycle. Here every odd
+cycle contains \(x\) since \(H[B]\) is bipartite. A shortest one,
+say \(C\), is induced, as a chord splits a cycle of odd length into
+cycles of opposite parities.
+
+Let \(u\) be a neighbor of \(x\) on \(C\). Exchange \(x\) with \(u\),
+making \(u\) the hole and replacing \(B\) by
+\(B'=(B\setminus\{u\})\cup\{x\}\). This is feasible since \(x\)
+has just one neighbor in \(B'\). Let \(m\) be the number of neighbors
+of \(u\) in \(B\setminus V(C)\). We delete \(m+1\) edges and add
+one, so \(e(B')-e(B)=-m\). We claim that
+\[
+                  b(B')-b(B)\le m.
+\]
+
+Only the old component \(W\) of \(u\) changes. It contains the
+whole path \(C-x\). Deleting \(u\) leaves at most \(m+1\) components,
+since each must contain a neighbor of \(u\). Adding \(x\) as a leaf
+at the other end of \(C-x\) does not increase this number. A gain
+of more than \(m\) even trees would therefore require exactly
+\(m+1\) new even trees and no contribution from \(W\) before the
+move. The exchange preserves the total order, so \(|V(W)|\) would
+be even. The new forest would have \(|V(W)|-(m+1)\) edges. Hence
+\[
+                |E(W)|=|V(W)|-(m+1)+m=|V(W)|-1.
+\]
+As \(W\) was connected, it was itself an even tree, a contradiction.
+
+The first coordinate of \(\Phi\) thus does not increase, and the
+second decreases by \(m\). Minimality forces \(m=0\) and equality
+in both coordinates. The new hole \(u\) has just its two cycle
+neighbors in \(B'\), and \(B'\cup\{u\}=B\cup\{x\}\). Continue in
+the same direction around \(C\). Each successive exchange preserves
+optimality and shows that the next vertex has no neighbor off the
+cycle in this union. This proves both assertions.
+\end{proof}
+
+The second coordinate is essential even for a group consisting of
+the three-vertex path \(a,u,b\). Suppose \(x\) sees \(a,u\) and
+misses \(b\). Exchanging \(x\) and \(u\) replaces two edges and
+no even tree by one edge and one even tree. Only the second
+coordinate detects the improvement.
+
+The occupied part of the cycle in Lemma~\ref{lem:rotation} is an
+isolated path component of even order \(r\ge 2\). We call a move of
+the hole to any vertex of the cycle a \emph{rotation}, allowing the
+identity. The occupied path after a rotation has the same order,
+and at most one vertex of its occupied set has been replaced. Every
+other component is unchanged.
+
+\subsection{An expansion tree with one witness per path}
+
+A path component is \emph{tight} at a state if its group is tight
+and it contains both neighbors of the hole in that group. In an
+optimal state there is exactly one such path in each tight group.
+Fix an optimal state with hole \(x_0\) and assign distinct labels
+to all its components. Each label stays in its group. When a path
+rotates, the new path inherits its label. We use \(P\) for a path
+label and, when the state is specified, also for its occupied set.
+
+Build a rooted tree whose nodes, called \emph{tests}, are labeled
+optimal states. Start with the fixed state and process nodes in
+order of creation. At a node inspect \emph{every} tight path. The
+first time a label \(P\) is found tight anywhere in the tree,
+record the node as its \emph{witness}. From this witness create
+one child for each vertex of the occupied path \(P\), rotating
+to put the hole at that vertex. Each child is formed separately
+from the witness. A subsequent occurrence of \(P\) as a tight path
+is counted but generates no children. There are finitely many
+labels, each used at most once to generate children, so the tree
+is finite.
+
+Let \(\mathcal P\) be the recorded labels. For \(P\in\mathcal P\)
+let \(P^0\) be its original vertex set, \(r_P=|P^0|\), and \(C_P\)
+the odd cycle at its witness. Two properties explain the restriction
+to one witness.
+
+\begin{enumerate}[label=\textup{Property \arabic*.},align=left]
+\item At its witness \(P\) still occupies \(P^0\), since only a
+rotation of \(P\) can change it. Along any route from the root it
+either never rotates or rotates once from its witness and retains
+the resulting path. Thus at every test it occupies \(V(C_P)\)
+minus one vertex. Between any two tests there is at most one
+vertex replacement on this label.
+
+\item The children generated by \(P\) have the vertices of \(P^0\)
+as holes, each exactly once. These original sets are disjoint and
+avoid \(x_0\). Hence the tested holes are all distinct and their
+set is
+\[
+                  V=\{x_0\}\sqcup\bigsqcup_{P\in\mathcal P} P^0 .
+\]
+Unrecorded components never change. It follows that in each test
+every vertex of \(V\) other than its hole occupies a recorded path.
+\end{enumerate}
+
+Let \(X_P\) consist of all tested holes at which \(P\) is tight,
+including the tests at which it generated no children. The witness
+and its children show that \(V(C_P)\subseteq X_P\). Each \(x\in V\)
+belongs to at least \(3t-d_H(x)\) sets \(X_P\), one for each tight
+group at its test. Counting these incidences in both orders gives
+\begin{equation}\label{eq:count}
+ \begin{aligned}
+ |V|&\le \sum_{x\in V}p(x)\bigl|\{P\in\mathcal P:x\in X_P\}\bigr|
+        =\sum_{P\in\mathcal P}p(X_P),\\
+ |V|&=1+\sum_{P\in\mathcal P}r_P .
+ \end{aligned}
+\end{equation}
+It will suffice to bound \(p(X_P)\) by \(r_P\) for each path.
+
+\subsection{Comparing two tests by a transfer}
+
+Fix \(P\in\mathcal P\) in group \(B\), and let \(x\in X_P\).
+In the test with hole \(x\), the only neighbors of \(x\) in \(B\)
+are its two neighbors on \(P\). Thus in every other test \(x\)
+still has no neighbor in the unrecorded components of \(B\).
+By Property~1 it has at most one neighbor in each recorded path of
+\(B\) other than \(P\), and at least one in \(P\), since at most
+one of its two neighbors there has been replaced.
+
+Consider a second test with a different hole, with \(P\) tight and
+\(x\) outside its occupied path. The vertex \(x\) cannot be in \(B\),
+as it has a neighbor in the isolated component \(P\). By Property~2
+it belongs to a recorded path of another group. We claim that for
+the occupied set \(P'\) after \emph{any} rotation of \(P\) from the
+second test,
+\begin{equation}\label{eq:transfer}
+                        |N_H(x)\cap P'|\ge 2 .
+\end{equation}
+
+This includes the identity rotation. The comparison rotation need
+not occur in the tree. By Lemma~\ref{lem:rotation} it gives an
+optimal state and changes neither the group containing \(x\) nor
+any other component of \(B\). If \eqref{eq:transfer} failed, every
+component of \(B\) meeting \(N_H(x)\) would be an even-order path
+with just one neighbor of \(x\). Transfer \(x\) to \(B\), keeping
+the current hole fixed. If \(x\) has \(d\) neighbors in \(B\), its
+insertion joins \(d\) even paths and \(x\) into one odd-order tree,
+a singleton when \(d=0\). This preserves bipartiteness and changes
+the first coordinate by \(+d-d=0\) in \(B\).
+
+In the source group, deleting \(x\) from an endpoint of its even
+path removes one edge and one even tree, leaving an odd path.
+Deleting an internal vertex removes two edges and leaves two paths
+whose orders sum to an odd number, hence one even and one odd path.
+In each case the first coordinate drops by two. This contradicts
+minimality and proves \eqref{eq:transfer}.
+
+\subsection{The weight supported by a path}
+
+Suppose first that \(r_P=2\). If distinct \(x,y\in X_P\) were
+nonadjacent, then in the test with hole \(y\) the vertex \(x\)
+would lie outside \(P\), since both vertices of \(P\) meet \(y\).
+Rotating \(y\) into \(P\) would leave at most one neighbor of \(x\)
+there, in violation of \eqref{eq:transfer}. Thus \(X_P\) is a
+clique and \(p(X_P)\le 8/5<2\).
+
+Now put \(r=r_P\ge 4\) and write the vertices of \(C_P\) in cyclic
+order as \(u_i\), with subscripts modulo \(r+1\). For
+\(x\in X_P\setminus V(C_P)\), the occupied path in its test is
+\(C_P-u_i\) for some \(i\). By Lemma~\ref{lem:rotation} its only
+neighbors on that path are the ends \(u_{i-1},u_{i+1}\). It also
+meets \(u_i\). Indeed, in the test on the witness cycle with
+hole \(u_{i-1}\), the occupied path is \(C_P-u_{i-1}\). If \(x\)
+missed \(u_i\), the identity rotation there would contradict
+\eqref{eq:transfer}. We have proved
+\[
+          N_H(x)\cap V(C_P)=\{u_{i-1},u_i,u_{i+1}\}.
+\]
+Since \(r+1\ge 5\), the center \(u_i\) of this triple is unique.
+Let \(R_i\) consist of the outside vertices with center \(u_i\),
+and put \(Y_i=R_i\cup\{u_i\}\).
+
+For each \(i\), the set \(Y_i\cup Y_{i+1}\) is a clique. The
+adjacencies involving cycle vertices follow from the triples.
+Consider distinct \(x\in R_i\), \(y\in R_j\) where \(j=i\) or
+\(j=i+1\). At the test with hole \(y\), the occupied path is
+\(C_P-u_j\). Exactly two neighbors of \(x\) lie on it, since
+\(u_j\) is one of its three cycle neighbors. If \(x\) missed \(y\),
+we could rotate to replace one of the two neighbors by \(y\),
+again contradicting \eqref{eq:transfer}.
+
+The \(Y_i\) partition \(X_P\), so the \(r+1\) cliques just found
+cover each vertex exactly twice. It follows that
+\[
+ p(X_P)=\frac12\sum_i p(Y_i\cup Y_{i+1})
+       \le \frac{r+1}{2}\cdot\frac85
+       =\frac{4(r+1)}5\le r .
+\]
+The last inequality uses \(r\ge 4\) and is tight for a five-cycle.
+Thus \(p(X_P)\le r_P\) in both cases. Substitution in
+\eqref{eq:count} gives
+\[
+             |V|\le\sum_{P\in\mathcal P}r_P=|V|-1 .
+\]
+This contradiction proves Theorem~\ref{thm:criterion}.\hfill\(\square\)
+
+\section{Minimal counterexample and host reductions}\label{sec:reductions}
+
+Suppose the coloring bound in Theorem~\ref{thm:main} fails.
+Choose a counterexample \(G\) minimizing \(|V(G)|\) and, subject
+to this, maximizing \(|E(G)|\). We shall use minimality twice, first
+for the host \(G\) and then for a set of sites in a fixed host.
+Changing the host can change conflicts, whereas restricting the set
+of sites preserves every conflict between the retained sites.
+
+\subsection{Counting conflicts at the rim}
+
+For a site \(e=uv\), define its \emph{rim} by
+\[
+ R_e=(N_G(u)\setminus\{v\})\cup(N_G(v)\setminus\{u\}).
+\]
+A different edge conflicts with \(e\) precisely when it meets
+\(R_e\). This includes edges incident with \(u\) or \(v\), whose
+other endpoints lie on the rim. For \(U\subseteq E(G)\), let
+\(r_U(x)\) count the edges in \(U\) incident with \(x\). Counting
+incidences on the rim and correcting for edges counted twice gives,
+for \(e\in U\),
+\begin{equation}\label{eq:rim}
+ d_{J(G)[U]}(e)=\sum_{x\in R_e}r_U(x)-|U\cap E(G[R_e])| .
+\end{equation}
+In particular \(\Delta(J(G))\le 6\cdot 4=24\). Call a vertex or
+edge \emph{triangular} if it lies on a triangle. A triangular edge
+has at most five rim vertices, and an edge on two triangles has
+at most four. Their conflict degrees are at most 20 and 16,
+respectively.
+
+For a nontriangular edge \(e\), let \(s_G(e)\) count the squares
+containing \(e\). The two sides of \(R_e\) are disjoint. Each square
+through \(e\) contributes a distinct edge between the two sides,
+namely its edge opposite \(e\). Thus
+\begin{equation}\label{eq:squares}
+                        d_{J(G)}(e)\le 24-s_G(e).
+\end{equation}
+
+\subsection{Restoring triangular sites}
+
+We use Hall's criterion~\cite{hall} for finite lists. A family
+admits distinct representatives if and only if the union of every
+subfamily has size at least the size of that subfamily. Necessity
+is immediate. For sufficiency, take a maximum matching in the
+bipartite incidence graph of lists and elements. From an unmatched
+list follow all links from lists to elements and only matching links
+back from elements to lists. A shortest route to an unmatched
+element would be an alternating path along which reversing the
+matching would increase its size. Otherwise every reached element
+is matched to a different reached list other than the starting
+one. The reached elements form the union of the reached lists,
+contradicting the assumed inequality.
+
+We claim that any strong \(20\)-coloring of the nontriangular sites
+extends over all triangular sites. Partition the latter into classes
+by the equivalence relation generated by membership in a common
+triangle. Process the classes one at a time. Each induces a connected
+subgraph of \(J(G)\). If a class contains a site of total conflict
+degree at most 19, color in decreasing order of distance from that
+site within the class. Each site except the last has a later
+neighbor and degree at most 20. The last has degree at most 19,
+so greedy coloring succeeds.
+
+Any remaining class consists of a single triangle \(abc\). Indeed,
+two successive distinct triangles generating a larger class would
+share an edge of conflict degree at most 16. Call the other edges
+incident with \(a,b,c\) the \emph{spokes}. There are at most six.
+For \(i\in\{a,b,c\}\) let \(D_i\) be the set of colors on colored
+edges beyond the spokes at \(i\), that is, on other edges at their
+outer ends. At most two such spokes give \(|D_i|\le 6\). Every
+colored conflict at \(ab\) is accounted for by the spokes and
+\(D_a\cup D_b\), and similarly for the other two sites. Each available
+list therefore has size at least \(20-6-6-6=2\).
+
+Hall's criterion can fail here only for three identical two-element
+lists. In that event the count of eighteen forbidden colors is exact
+at all three sites. There must be six distinct spoke colors, and
+\(D_a,D_b,D_c\) must be pairwise disjoint sets of size six avoiding
+all spoke colors. This requires 24 colors. The contradiction proves
+the extension claim, even when other classes are still uncolored.
+
+\subsection{The active edges and the structure at triangles}
+
+There is now an induced subgraph \(H\) of \(J(G)\) on nontriangular
+sites with no \(20\)-coloring. Choose one with the fewest vertices.
+We have \(\delta(H)\ge 20\), since any site of smaller degree could
+be inserted greedily after coloring the others. Call the edges in
+\(V(H)\) \emph{active} and put \(\rho(x)=r_{V(H)}(x)\). Every
+vertex of \(G\) meets an active edge. Otherwise deleting that vertex
+would preserve every active edge and every connector between two
+active edges. Minimality of \(G\) would then give a coloring of \(H\).
+
+For an active edge \(uv\), equation~\eqref{eq:rim} gives
+\[
+         20\le d_H(uv)\le 4|R_{uv}|
+             \le 4\bigl(d_G(u)+d_G(v)-2\bigr).
+\]
+Thus the end degrees sum to at least seven, and \(\delta(G)\ge 3\).
+At a vertex of degree three choose an active edge. Its other end
+has degree four, and all five vertices of the rim have active
+degree four, with no active edge inside the rim. In particular
+every neighbor of the degree-three vertex has degree four.
+The degree sum shows that the number of degree-three vertices is
+even. If positive, two of them can be joined by a new edge. This
+preserves all original conflicts and gives a simple graph of maximum
+degree four on the same vertices with more edges, contradicting
+our choice of \(G\). Hence \(G\) is \(4\)-regular.
+
+Let \(vab\) be a triangle and choose an active edge \(vx\). The
+rim of \(vx\) contains \(a,b\), with \(\rho(a),\rho(b)\le 2\)
+because their triangle edges are inactive. Consequently
+\[
+ 20\le d_H(vx)\le \rho(a)+\rho(b)+4\cdot 4\le 20 .
+\]
+Equality in \eqref{eq:rim} forces \(\rho(a)=\rho(b)=2\), active
+degree four at each of the other four rim vertices, and no active
+edge inside the rim. Applying this argument at the other two
+triangle vertices shows that both edges leaving each vertex of
+the triangle are active. Two distinct triangles through a vertex
+would use at least three incident edges, so the triangles are
+vertex-disjoint.
+
+No square contains such an edge \(vx\). Its opposite edge would
+lie in the rim, with one end on the \(x\)-side of active degree
+four, and would therefore be active. A square through \(v\) using
+both triangle edges there would give a second triangle on \(ab\).
+Thus no square meets a triangle. Furthermore \(x\) has active
+degree four, by applying the rim equality to the other edge
+leaving \(v\). The equality for \(vx\) gives active degree four
+at every neighbor of \(x\) other than \(v\). In particular no
+vertex off the triangles has two neighbors on triangles.
+
+\subsection{Excluding three common neighbors}
+
+The next reduction removes two vertices and all their common
+neighbors. The edges incident with the two vertices will compete
+for distinct colors. To leave enough choices we arrange, when
+needed, for one or two pairs of edges farther out to share colors.
+
+\begin{lemma}\label{lem:hubs}
+No two vertices of \(G\) have more than two common neighbors.
+Equivalently, \(G\) contains no \(K_{2,3}\) as a subgraph.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Choose two vertices \(a,b\), called the
+\emph{hubs}, with \(k\ge 3\) common neighbors, minimizing \(k\)
+among such pairs. Call the common neighbors \emph{rows}. Then
+\(k\in\{3,4\}\), and if \(k=4\) no pair anywhere in \(G\) has
+exactly three common neighbors.
+
+Every hub and every row lies on a square. Since squares avoid
+triangles, the hubs are nonadjacent and the rows are pairwise
+nonadjacent. The \(2k\) hub--row edges conflict in pairs. At each
+row \(i\) the remaining two edges, called \emph{spokes}, lead to
+two distinct nonadjacent \emph{terminals}. Different rows may so
+far have a terminal in common. When \(k=3\) the hubs have distinct
+extra neighbors \(z_a,z_b\). Neither is a terminal, since this
+would create a triangle at a hub. Call \(az_a,bz_b\) the \emph{end
+edges}.
+
+Delete the hubs and the rows. For \(k=3\), add \(z_a z_b\) if it
+is absent. Each endpoint has just lost an edge, so the new graph
+is simple, has maximum degree at most four, and has fewer vertices
+than \(G\). Color it by minimality of \(G\). Retain the colors of
+all original surviving edges, called the \emph{exterior}, discarding
+the color of the auxiliary edge if one was added. Every connector
+between two exterior edges has both ends among the surviving
+vertices, so the exterior coloring respects all original conflicts.
+
+For \(k=3\) let \(Z_a,Z_b\) be the exterior color sets at \(z_a,z_b\).
+They have size at most three each, and
+\[
+                           |Z_a\cap Z_b|\le 1.
+\]
+Indeed, all distinct edges in the two stars conflict in the graph
+just colored. Only an original edge \(z_a z_b\) can be common to
+the two stars. This is the purpose of adding the auxiliary edge.
+Its color could conflict with a spoke, so we choose colors for the
+end edges only after the spokes are colored.
+
+Let \(D_i\) be the union of the exterior color sets at the two
+terminals of row \(i\), and set
+\[
+               C=\bigcap_i D_i,\qquad c=|C|\le 6 .
+\]
+Write \(M\) for the subgraph of \(J(G)\) induced by the spokes.
+Every spoke \(e\) conflicts with all eight edges incident with the
+hubs, via the links from its row to the hubs. Thus at most
+\(24-8-d_M(e)\) of its conflicts are exterior. Its list avoiding
+the exterior has at least \(4+d_M(e)\) colors. Any proper partial
+coloring of the spokes from these lists can therefore be completed
+on the spokes greedily.
+
+\smallskip
+\noindent\emph{How many colors may the spokes use?}
+Let \(A\) be their eventual set of colors. We obtain sufficient
+bounds on \(|A|\) by applying Hall's criterion to the hub--row edges.
+
+For \(k=4\), either hub--row edge at row \(i\) can use every color
+outside \(A\cup D_i\). Each list has size at least \(20-8-6=6\).
+Any seven lists include every row, so the union of any seven or
+of all eight contains every color outside \(A\cup C\). Its size
+is at least \(20-|A|-c\). Thus \(|A|+c\le 12\) suffices.
+
+For \(k=3\), color the end edges next. Each sees at most six spoke
+colors and at most twelve exterior colors. The latter come from at
+most three exterior edges at its extra neighbor and at most nine
+edges beyond them. Each end edge has at least two choices, so we
+can give them distinct colors. Write \(F\) for this pair of colors.
+At \(ai\) all colored conflicts are covered by
+\(A\cup F\cup D_i\cup Z_a\), and at \(bi\) by the corresponding
+set using \(Z_b\). Each list has at least \(20-6-2-6-3=3\)
+colors. The two lists of a row have union of size at least
+\(20-6-2-6-1=5\), since beyond \(A\cup F\cup D_i\) only colors
+in \(Z_a\cap Z_b\) need be excluded from that union. Any four
+lists contain a full row, so this handles subfamilies of sizes
+four and five. For all six lists we use
+\[
+ \bigcap_i\bigl((D_i\cup Z_a)\cap(D_i\cup Z_b)\bigr)
+   =\bigcap_i\bigl(D_i\cup(Z_a\cap Z_b)\bigr)
+   = C\cup(Z_a\cap Z_b).
+\]
+The union has at least \(20-|A|-2-c-1\) colors. Thus
+\(|A|+c\le 11\) suffices.
+
+With three rows, one repetition among the six spokes is needed
+only for \(c=6\). With four rows and eight spokes, one repetition
+suffices for \(c=5\), and two suffice for \(c=6\). In every other
+case we may color the spokes greedily from the outset.
+
+\smallskip
+\noindent\emph{Distinct terminals.}
+In all cases requiring a repetition the terminals are pairwise
+distinct. Indeed, if the terminals of row \(i\) have spoke
+multiplicities \(r,t\), then
+\[
+                c\le |D_i|\le (4-r)+(4-t)=8-r-t .
+\]
+For \(c=6\) this forces \(r=t=1\) in every row. When \(k=4\)
+and \(c=5\), two rows sharing one terminal must share both.
+They already have the hubs as common neighbors, and our choice of
+\(k\) rules out exactly three common neighbors. Sharing both gives
+\(|D_i|\le 4\), again impossible.
+
+\smallskip
+\noindent\emph{Finding a common color.}
+Let \(W\) be a set of remaining spokes with lists \(L_e\) in a
+palette \(P\). Two nonconflicting spokes in \(W\) have a common
+available color whenever
+\begin{equation}\label{eq:repeat}
+                \sum_{e\in W}\frac{|L_e|}{1+d_{M[W]}(e)}>|P|.
+\end{equation}
+Otherwise, for each color occurring on \(j>0\) lists, the \(j\)
+spokes form a clique of \(M[W]\). Each contributes at most \(1/j\)
+for this color to the sum. Summing over colors would give at most
+\(|P|\).
+
+Initially take all spokes and restrict their lists to the \(20-c\)
+colors outside \(C\). For a spoke ending at \(x\), let \(s\) be
+the number of terminals adjacent to \(x\). Since the terminals
+are distinct, its only spoke conflicts are its row mate and the
+\(s\) spokes at those neighboring terminals. Indeed the rows are
+independent and each terminal belongs to a unique row. The exterior
+colors at the two terminals of its own row exclude at most six
+colors, including \(C\). Each of the \(3-s\) nonterminal exterior
+neighbors of \(x\) adds at most three restrictions, as the edge
+to \(x\) is already counted. At every terminal, at least \(c-3\)
+of its at most three exterior colors belong to \(C\), since the
+other terminal in its row accounts for at most three colors of
+\(C\). Each terminal neighbor of \(x\) thus adds at most \(6-c\)
+restrictions. We obtain
+\[
+             |L_e|\ge 20-6-3(3-s)-(6-c)s=5+(c-3)s .
+\]
+
+For \(c=5\) each ratio in \eqref{eq:repeat} is at least
+\((5+2s)/(2+s)>2\). Eight such ratios sum to more than \(15\).
+For \(c=6\) each is at least \((5+3s)/(2+s)\ge 5/2\). Even six
+of them sum to more than \(14\). In either case choose a
+nonconflicting pair and give it a common color.
+
+Only \(k=4,\ c=6\) requires another pair. Remove the chosen color
+from the restricted lists of the remaining six spokes, leaving a
+palette of size 13. The two row mates of the chosen spokes are
+distinct and have each lost at least one conflict. Their ratios
+in \eqref{eq:repeat} are at least \((4+3s)/(1+s)>3\). The other
+four ratios are at least \((4+3s)/(2+s)\ge 2\). Their sum exceeds
+13, so a second pair can be colored alike. Complete the spokes
+greedily from the original exterior-avoiding lists. The repetitions
+ensure the required bound on \(|A|+c\), and the preceding choices
+at the hubs finish a strong \(20\)-coloring of \(G\), a
+contradiction.
+\end{proof}
+
+\subsection{Three squares at one vertex}
+
+For \(v\in V(G)\), define a graph \(S_v\) on \(N_G(v)\) by
+joining \(i,j\) when they have a common neighbor other than \(v\).
+Such a neighbor is unique by Lemma~\ref{lem:hubs}. An edge of
+\(S_v\) records a square through \(v\) and the two indicated
+neighbors.
+
+\begin{lemma}\label{lem:patch}
+Every graph \(S_v\) is triangle-free.
+\end{lemma}
+
+\begin{proof}
+Suppose \(1,2,3\) form a triangle of \(S_v\), and name the fourth
+neighbor of \(v\) by \(4\). Write \(w_{12},w_{23},w_{13}\) for the
+additional common neighbors of the indicated pairs. The neighbors
+of \(v\) are independent since \(v\) lies on a square. In particular
+the new vertices are outside \(N_G(v)\). They are distinct, as
+otherwise one of them would have three common neighbors with \(v\).
+For the same reason none is adjacent to a third neighbor of \(v\).
+Two of the new vertices cannot be adjacent, since they share one
+of \(1,2,3\) and this would put a triangle on a square.
+
+Let \(T\) consist of the four edges at \(v\) and the six edges of
+the cycle
+\[
+                         1,w_{12},2,w_{23},3,w_{13},1 .
+\]
+In \(J(G)[T]\) the four sites at \(v\) are universal. Two cycle
+edges at distance at most two along the cycle conflict, and the
+exclusions above rule out all connectors between opposite edges.
+Thus \(J(G)[T]\) is \(K_{10}\) minus a matching of size three,
+which we denote by \(K_{10}-3K_2\).
+
+Some site of \(H\) belongs to \(T\), since \(v\) meets an active
+edge. Color \(H-T\) by minimality of \(H\). For each \(e\in T\),
+including any site outside \(H\), form its list \(L_e\) of colors
+avoiding the colored conflicts. The number of those conflicts is
+at most \(d_{J(G)}(e)-d_{J(G)[T]}(e)\), so
+\[
+                   |L_e|\ge d_{J(G)[T]}(e)+20-d_{J(G)}(e).
+\]
+Each of \(v1,v2,v3\) has degree nine in the patch and lies on at
+least two squares, giving at least \(9+20-22=7\) choices by
+\eqref{eq:squares}. The fourth site at \(v\) has at least
+\(9+20-24=5\) choices. Each cycle edge has degree eight in the
+patch and lies on a square, giving at least \(8+20-23=5\) choices.
+In this order the list sizes are bounded below by
+\[
+                       (7,7,7,5,5,5,5,5,5,5).
+\]
+
+As long as the two remaining lists of an opposite pair share a
+color, use it on both sites and delete it from every other list.
+Suppose this is done \(t\) times. Of the \(10-2t\) remaining
+sites, any subfamily containing both sites of an opposite pair has
+at least \(2(5-t)=10-2t\) colors in its union, since the two lists
+are now disjoint. A subfamily without such a pair has size at most
+\(4+(3-t)=7-t\). If it contains any of \(v1,v2,v3\), that one list
+suffices. Otherwise its size is at most \(1+(3-t)=4-t\), and each
+list contains at least \(5-t\) colors. Hall's criterion gives
+distinct representatives for the remaining sites. Restricting
+the assignment on \(T\) to \(T\cap V(H)\) completes the coloring
+of \(H\), a contradiction.
+\end{proof}
+
+\section{Clique bounds and proof of Theorem 1}\label{sec:cliques}
+
+We prove that every clique \(Q\) of the active conflict graph \(H\)
+satisfies
+\begin{equation}\label{eq:clique}
+          |Q|\le 10,\qquad
+          \bigl|\{e\in Q:d_H(e)=24\}\bigr|\le 7 .
+\end{equation}
+We first exploit the restrictions on how squares can meet. For
+the second bound the geometry is more rigid, since a site of
+degree 24 cannot lie on even one square.
+
+\subsection{A star of maximum red degree}
+
+Mark the edges of a nonempty \(Q\) red. All are nontriangular.
+Let \(r\) be the maximum red degree at a vertex of \(G\), attained
+at \(v\). If \(r=1\), the red edges are a matching. Each other red
+edge needs a connector to a fixed red edge, using one of the at
+most six other incidences at its ends. Each such incidence can
+serve only one other matching edge. Hence \(|Q|\le 7\).
+
+Assume \(r\ge 2\). Call the four neighbors of the root \(v\) the
+\emph{rows} \(1,2,3,4\), numbering them so the red spokes are
+\(v1,\ldots,vr\). Write \(I=\{1,\ldots,r\}\). A \emph{column} is
+a vertex outside \(v\) and its rows that meets at least one row.
+Its \emph{row set} consists of the rows it meets. Each column has
+one or two rows by Lemma~\ref{lem:hubs} applied to it and \(v\).
+Call these columns \emph{single} and \emph{double}, respectively.
+Each pair of rows occurs at most once as a double column, since
+the rows already have common neighbor \(v\). The pairs occurring
+are exactly the edges of \(S_v\). Indeed, if \(S_v\) has an edge,
+\(v\) lies on a square, so its rows are independent and the
+additional common neighbor is outside the rows. Every double
+column lies on a square.
+
+First let \(v\) be nontriangular. Its rows are independent, so
+the remaining red edges fall into two classes. Let \(b\) count
+the red edges from rows to columns, called \emph{red incidences},
+and let \(d\) count the red edges avoiding \(v\) and all four
+rows. To conflict with each red spoke, the two ends of an edge
+of the latter kind must between them meet every row in \(I\).
+They cannot meet the same row since the edge is nontriangular.
+We will prove
+\begin{equation}\label{eq:star}
+                         b\le 5,\qquad d\le 5-r .
+\end{equation}
+For example, when \(r=4\) the ends must split the four rows into
+two complementary pairs. When \(r=2\) both required rows may be
+met by the same end, leaving the other end unrestricted by the
+spokes. We keep this possibility in the count below.
+
+\subsection{Red incidences at the rows}
+
+Call a column \emph{marked} if it has a red incidence. Marked
+columns with disjoint row sets must be adjacent. Indeed, choose
+a red incidence at each. Their rows are nonadjacent and neither
+column meets the selected row of the other, so only the edge
+between the columns can give the conflict. Conversely, columns
+sharing a row cannot be adjacent if either is double, since the
+resulting triangle would meet a square.
+
+Write \(b=p+s\), where \(p\) counts red incidences at single
+columns and \(s\) those at double columns. For each red incidence
+at row \(i\) of a double column with rows \(i,j\), draw the arrow
+\(j\to i\). A row \(j\) cannot send arrows to two different rows.
+The selected incidences would need a connector between their
+columns, yet those columns share \(j\) and are double. Nor can
+an arrow occur twice, by uniqueness of a column with a prescribed
+pair of rows. Thus \(s\le 4\), proving \(b\le 5\) when \(p\le 1\).
+For \(p\ge 2\) we consider the distribution of the marked single
+columns.
+
+\paragraph{Three distinct rows.}
+Choose marked single columns in three distinct rows. They form
+a triangle. A fourth marked single column would meet at least
+two of these three, contradicting vertex-disjointness of triangles.
+Any marked double column \(U\) contains some row \(i\) of the
+triple and omits another row \(j\) of it. Write \(x_i,x_j\) for
+the corresponding single columns. The edge \(Ux_j\) is forced.
+The square \(U,i,x_i,x_j,U\) then meets the triangle. Thus \(s=0\)
+and \(b=3\).
+
+\paragraph{Three at one row.}
+Three marked single columns at row \(i\) fill its three places
+beyond \(v\). Any other marked column would omit \(i\), so it
+would meet all three and have three common neighbors with \(i\),
+contrary to Lemma~\ref{lem:hubs}. Again \(b=3\).
+
+\paragraph{Exactly two at one row.}
+Suppose exactly two marked single columns occur at \(i\). At most
+one marked column can omit \(i\), since two would give the two
+single columns three common neighbors including \(i\). There is
+room for at most one double column through \(i\). If a marked
+single column omits \(i\), then \(p=3\) and \(s\le 2\). Otherwise
+\(p=2\) and \(s\le 4\). Equality \(s=4\) would require two double
+columns marked at both of their rows. Their row sets would be
+disjoint by the arrow rule. The double column omitting \(i\)
+would then meet the other double and the two single columns in
+addition to its own two rows. Its degree would be at least five.
+
+\paragraph{Two in different rows.}
+It remains to consider just two marked single columns \(a,b'\)
+at distinct rows \(i,j\). They are adjacent. Every marked double
+column must contain \(i\) or \(j\), for otherwise it would meet
+both \(a,b'\) and lie on a triangle. Suppose \(s=4\). Then each
+of the other two rows \(k,\ell\) sends an arrow to \(i\) or \(j\).
+
+If both send to \(i\), the double columns \(U,W\) with row sets
+\(\{i,k\},\{i,\ell\}\) both meet \(b'\). In \(S_i\) the vertices
+\(v,U,W\) form a triangle, with common neighbors other than \(i\)
+given by \(k,\ell,b'\), respectively, for \(vU,vW,UW\).
+This contradicts Lemma~\ref{lem:patch}. The same argument applies
+if both send to \(j\). Otherwise relabel so that \(U,W\) have row
+sets \(\{i,k\},\{j,\ell\}\). Then \(U\) meets \(W\) and \(b'\),
+and \(W\) meets \(a\). Hence \(U,a\) have the three common
+neighbors \(i,W,b'\), contrary to Lemma~\ref{lem:hubs}. This
+excludes \(s=4\) and completes the proof that \(b\le 5\).
+
+\subsection{Red edges avoiding the root and the rows}
+
+\paragraph{Four red spokes.}
+Each of the \(d\) edges joins two double columns with complementary
+row sets. Two distinct edges would use different partitions of the
+four rows into pairs, by uniqueness of each double column. They
+would be disjoint, and each possible connector would join two
+double columns sharing a row. Thus \(d\le 1\).
+
+\paragraph{Three red spokes.}
+Each of the \(d\) edges has exactly one end containing two rows of
+\(I\), with the third row met at the other end. Lemma~\ref{lem:patch}
+allows at most two choices for that double column, as the three
+pairs in \(I\) would form a triangle in \(S_v\). Each such column
+has at most two free incidences. If there are at least three red
+edges of this kind, relabel to obtain
+\[
+                  UY,\quad UZ,\quad VW,
+      \qquad U\text{ on }\{1,2\},\quad V\text{ on }\{1,3\}.
+\]
+Both \(Y,Z\) meet row 3 and \(W\) meets row 2. Neither \(Y\)
+nor \(Z\) can equal \(W\), since neither can meet row 2. Also
+\(Y,Z\) cannot equal \(V\), nor \(W\) equal \(U\), since \(U,V\)
+share a row and cannot be adjacent. The pairs \(U,V\) and \(U,W\)
+and the pairs from \(V\) to \(Y,Z\) all share rows with a double
+column and cannot be joined. For \(VW\) to conflict with both
+\(UY\) and \(UZ\), the edges \(YW,ZW\) are therefore forced.
+Now \(Y,Z\) have common neighbors \(3,U,W\), a contradiction.
+Hence \(d\le 2\).
+
+\paragraph{Two red spokes.}
+Let \(A\) be the columns meeting row 1 but not row 2, and \(B\)
+those meeting row 2 but not row 1. Call a red edge between \(A\)
+and \(B\) a \emph{cross edge}. Every other edge counted by \(d\)
+has the form \(XZ\), where \(X\) is the unique possible common
+column of rows 1 and 2, and \(Z\) meets neither row. We allow
+\(Z\) to be a vertex outside the columns.
+
+\smallskip
+\noindent\emph{Two nontriangular rows.}
+If rows 1 and 2 are both nontriangular, then each of \(A,B\) is
+independent. Consider the bipartite graph of \emph{all} links
+between \(A\) and \(B\). Its maximum degree is at most two, since
+a vertex with three neighbors across would share those neighbors
+with the opposite row. It has no square, since two vertices on the
+same side of a square would have their row and both opposite
+vertices as common neighbors. Its nontrivial components are thus
+paths and even cycles of length at least six.
+
+Any connector between disjoint cross edges belongs to this
+bipartite graph by independence of the two sides. Consequently all
+cross edges, if present, lie in one component and are pairwise
+within distance two in its line graph. There are at most three.
+For a path this follows by comparing the first and last selected
+positions. On a cycle, if no two selected positions are at distance
+two, at most two can be selected. For two positions at distance
+two the only further position within two steps of both is the
+intermediate one, with a possible second choice opposite it on a
+six-cycle. Those two choices on a six-cycle are three steps apart
+and cannot both be used. This proves \(d\le 3\) if \(X\) is absent
+or no \(XZ\) is red.
+
+\smallskip
+\noindent\emph{One red edge at the common column.}
+If \(X\) exists, both rows are nontriangular since they lie on a
+square, and \(|A|=|B|=2\). Suppose \(XZ\) is red. The double
+column \(X\) cannot be adjacent to any member of \(A\cup B\),
+since it would lie on a triangle. Hence \(Z\) must meet an endpoint
+of every cross edge. It has at most one neighbor in \(A\) and at
+most one in \(B\), since it and either row already share \(X\).
+If it has any such neighbor, it lies on a square through \(X\)
+and that row. Its neighbors in \(A\cup B\) must therefore be
+independent. Three cross edges on two vertices per side form a
+path of length three. Covering its three edges with one vertex
+from each side requires the two adjacent internal vertices.
+Thus at most two cross edges can accompany \(XZ\).
+
+\smallskip
+\noindent\emph{Two red edges at the common column.}
+Suppose \(XZ,XZ'\) are red. Then \(Z,Z'\) must see opposite
+endpoints of every cross edge. They cannot see the same endpoint,
+since \(X\) and that endpoint would have common neighbors
+\(Z,Z'\) and its row. If two cross edges shared an endpoint, one
+of \(Z,Z'\) would have to see both other endpoints on the same
+side. If two cross edges were disjoint, they would need a link
+between them. Each of \(Z,Z'\) sees one endpoint on each side
+and they make opposite choices on the two edges. Either possible
+link would thus join two neighbors of one of \(Z,Z'\), contrary
+to the independence just proved. There is at most one cross edge.
+Since \(X\) has just two places beyond its rows, this proves
+\(d\le 3\) whenever both rows are nontriangular.
+
+\smallskip
+\noindent\emph{A triangular row.}
+If one of rows 1 and 2 lies on a triangle, the other does not.
+In fact, for the active spoke joining the triangular row to \(v\),
+equality in \eqref{eq:rim} forces every other neighbor of \(v\)
+to have active degree four. Let row 1 be triangular. Then \(X\)
+is absent, and two columns of \(A\) are the triangle neighbors
+of row 1. A cross edge at either of these columns shares no end
+with another link between \(A\) and \(B\). Two links sharing an
+end would form a square with one of the rows, meeting the triangle.
+Such a cross edge can therefore conflict with a second one only
+by a link within a side. The only possible link is the edge between
+the two triangle neighbors of row 1, since row 2 is nontriangular
+and triangles are vertex-disjoint. Hence there are at most two
+cross edges if any use these neighbors. Otherwise the remaining
+column of \(A\) has at most two links to \(B\) by
+Lemma~\ref{lem:hubs}. This finishes \eqref{eq:star}. For a
+nontriangular root we have proved
+\[
+                         |Q|=r+b+d\le r+5+(5-r)=10 .
+\]
+
+\subsection{A triangular root}
+
+Suppose \(v\) is triangular. With \(r\ge 2\) we must have \(r=2\),
+since its two triangle edges are inactive. The red spokes lead to
+nontriangular rows 1 and 2 by the rim equality at the triangle.
+The other two rows are its triangle neighbors. The sole edge
+among the rows is the third triangle edge, which is not red.
+There is no double column, since no square meets \(v\).
+Retain \(b,d\) for the counts of red incidences and red edges
+avoiding \(v\) and all rows. The argument for cross edges between
+two nontriangular rows gives \(d\le 3\).
+
+By maximality of the red degree at \(v\), rows 1 and 2 each
+have at most one further red incidence, and the other two rows
+have at most two each. If all six were present, the marked column
+at row 1 would have to meet all four marked columns at the last
+two rows. Indeed, row 1 meets neither of these rows and every
+column is single. Together with its own row this would give the
+column degree at least five. Hence \(b\le 5\), and again
+\(|Q|\le 2+5+3=10\).
+
+\subsection{Sites of full conflict degree}
+
+Now mark only the edges \(e\in Q\) with \(d_H(e)=24\). If there
+are any, choose \(r,v\) anew for this marking. Equality at 24 in
+\eqref{eq:rim} forces six rim vertices of active degree four and
+no active edge inside the rim. Since every edge at such a vertex
+is active, the rim is independent. A triangle at either end of
+the marked edge, or a square through it, would give a rim edge.
+Thus both ends are nontriangular and no marked edge is on a square.
+
+In the matching case there are at most seven marked edges as
+before. Otherwise \(v\) is nontriangular and all marked incidences
+use single columns, since every incidence at a double column is
+on a square. There are at most three marked incidences. A single
+row has only three places. If two rows are used, each has just
+one marked column, since two at one row would form a square
+with that row and a marked column at the other row. Three distinct
+rows would force a triangle of marked columns, impossible at the
+ends of marked edges.
+
+No double column touches a row of \(I\), since the corresponding
+marked spoke would lie on a square. With three or four marked
+spokes the two ends of an edge avoiding \(v\) and all rows could
+therefore cover at most two of the required rows. With two marked
+spokes only cross edges are possible away from the rows. Two
+sharing an endpoint would give a square with one of the rows.
+Two disjoint ones would need a cross link, as both sides are
+independent. That link and either cross edge incident to it
+would again form a square with a row. Thus at most one such edge
+occurs. The number of marked sites is at most
+\[
+                       \max\{4+3,\ 2+3+1\}=7 ,
+\]
+proving \eqref{eq:clique}.
+
+\subsection{The weight bound}
+
+Each site of \(H\) has weight at most \(1/6\), and one of degree
+at most 23 has weight at most \(1/7\). By \eqref{eq:clique}, if
+\(q=|Q|\) and \(f\) of these sites have degree 24, then
+\[
+ p_H(Q)\le \frac{q}{7}+f\left(\frac16-\frac17\right)
+          \le\frac76+\frac37
+          =\frac{67}{42}=\frac85-\frac1{210}<\frac85 .
+\]
+Since \(\Delta(H)\le 24\), Theorem~\ref{thm:criterion} with \(t=10\)
+gives a \(20\)-coloring of \(H\), contrary to its definition.
+This proves the bound in Theorem~\ref{thm:main}. The pentagon
+blowup gives equality, and the construction follows below.
+
+\section{Polynomial-time construction}\label{sec:algorithm}
+
+\subsection{Inserting a vertex into bipartite groups}
+
+The global minimum used in Section~\ref{sec:criterion} can be
+avoided. A failed attempt to insert a vertex will exhibit a strict
+decrease of the same ordered pair \(\Phi\).
+
+Let \(n=|V(D)|\) and \(\Delta=\Delta(D)\) in
+Theorem~\ref{thm:criterion}. If \(2t\ge n\), distinct colors
+suffice, so we may assume \(2t<n\). Insert the vertices one at a
+time. Every induced prefix inherits the hypotheses by monotonicity
+of the weights. For one insertion, pair the colors of the previous
+coloring to obtain the ordered bipartite groups, with the new
+vertex as hole. Start the tree of tests at this state. Each
+restart discards the tree, gives fresh labels to the components
+of the improved state, and starts a new tree for the same prefix.
+
+\begin{enumerate}
+\item At each test check whether some group together with the hole
+is bipartite. If so, insert the hole in that group and color the
+\(t\) groups separately. Otherwise each group contains at least
+two neighbors of the hole, and the tight-group count applies.
+
+\item In each tight group the two neighbors of the hole must lie
+in the same component on opposite sides of its bipartition.
+Otherwise one could orient the bipartitions of the components
+to put both neighbors on the same side and insert the hole.
+A shortest path between the neighbors therefore has odd length
+and, together with the hole, gives an induced odd cycle.
+
+If there is an edge from this cycle to the rest of the group,
+perform successive exchanges in cyclic order as in
+Lemma~\ref{lem:rotation}, stopping at the first strict decrease
+of \(\Phi\). The exchange calculation applies to every state.
+Until the first decrease, each exchange has \(m=0\) and the next
+hole again has just its two cycle neighbors in the group. A
+strict decrease occurs at the latest when we exchange with a
+vertex having an off-cycle neighbor. Restart at the improved
+state. If the cycle is isolated, every rotation preserves
+\(\Phi\). Record the tight occurrence and generate children
+only at the first witness, as in Section~\ref{sec:criterion}.
+
+\item If the tree is completed, check \eqref{eq:transfer} for every
+indicated pair of tests and every rotation, including the identity.
+A failure gives the comparison rotation followed by a transfer,
+decreasing the first coordinate by two. Restart there. If all
+checks passed, the two properties of the tree and the proof of
+the path weight bound would apply verbatim. Equation~\eqref{eq:count}
+would give \(|V|\le |V|-1\). Thus under the hypotheses an attempt
+can end only by insertion or descent.
+\end{enumerate}
+
+Each attempt has at most \(n\) nodes, since the children generated
+by different labels have holes in disjoint original components.
+Finding shortest paths, maintaining the groups, and checking all
+pairs of tests and rotations take polynomial time. Across all
+groups there are at most \(n\Delta/2\) internal edges and at most
+\(n/2\) even trees, since each uses at least two vertices. Both
+coordinates are nonnegative integers bounded by
+\[
+            \frac{(\Delta+1)n}{2}
+            \le \bigl(\lfloor\Delta/2\rfloor+1\bigr)n
+            \eqqcolon K .
+\]
+In particular \(K\le 13n\) for the application with \(t=10\)
+and \(\Delta\le 24\). Strict lexicographic descent allows at
+most \((K+1)^2\) attempts per insertion. This proves the
+polynomial bound without requiring a search over all cliques.
+
+\subsection{Constructing the strong edge coloring}
+
+Form \(J(G)\) and set aside its triangular sites. Repeatedly set
+aside a site of current degree less than 20, always taking induced
+subgraphs of the original conflict graph. Let \(U\) be the sites
+left, and call them active in this construction. A coloring of
+\(J(G)[U]\) extends by restoring the low-degree sites in reverse
+order and then applying the triangle extension of
+Section~\ref{sec:reductions}. If \(U\) is empty, this finishes the
+construction. Otherwise \(J(G)[U]\) has minimum degree at least 20.
+Use the first applicable step below.
+
+\begin{enumerate}
+\item If a host vertex meets no active edge, recurse after deleting
+that vertex and retain the colors on \(U\). No connector between
+two edges of \(U\) uses the deleted vertex.
+
+\item Now every vertex meets \(U\). By \eqref{eq:rim} the minimum
+host degree is at least three. If there are degree-three vertices,
+they form an independent set of positive even size by the rim
+calculation. Join two of them, recurse, and restrict to the
+original edges. This already colors the whole host since all
+original conflicts persist.
+
+\item The host is now quartic. The triangle restrictions in
+Section~\ref{sec:reductions} follow from the active minimum degree
+and the rim equalities alone. If two vertices have at least three
+common neighbors, choose a pair minimizing this number subject to
+that condition. Recurse on the smaller graph of
+Lemma~\ref{lem:hubs}, with the auxiliary edge when required, and
+apply its extension to color all original edges.
+
+\item If some \(S_v\) contains a triangle, take the patch \(T\)
+of Lemma~\ref{lem:patch}. Recurse on \(G-v\), retaining only
+the colors on \(U\setminus T\). All edges incident with \(v\)
+are in \(T\), so every connector between retained sites survives.
+Extend to \(T\) by the lemma and keep the coloring of \(U\)
+before restoring the sites set aside.
+
+\item Otherwise the proof of \eqref{eq:clique} applies directly
+to \(J(G)[U]\). Its clique weights satisfy
+Theorem~\ref{thm:criterion} for \(t=10\), so the insertion
+procedure colors \(U\).
+\end{enumerate}
+
+Each recursive step makes only one call and strictly decreases
+the lexicographically ordered pair
+\[
+                    \bigl(|V(G)|,\ 2|V(G)|-|E(G)|\bigr).
+\]
+Both coordinates are nonnegative and at most twice the original
+order. The local tests, greedy choices, and matching computations
+are polynomial. Hence so is the whole construction, completing
+Theorem~\ref{thm:main}.\hfill\(\square\)
+
+The reference implementation \texttt{strong\_coloring(n, edges)}
+in \texttt{verify.py} uses vertices \(0,\ldots,n-1\) and returns
+one color in \(\{0,\ldots,19\}\) for each edge in input order.
+
+\appendix
+
+\section{An independent finite-search proof of the clique weight bound}\label{app:search}
+
+After Lemma~\ref{lem:hubs} one can finish the proof by a finite
+calculation that uses neither Lemma~\ref{lem:patch} nor the clique
+analysis of Section~\ref{sec:cliques}. The calculation, reproduced
+in \texttt{verify.py}, gives a sharp bound under weaker structural
+assumptions.
+
+\begin{proposition}\label{prop:finite}
+Let \(G\) be a simple graph with \(\Delta(G)\le 4\) and no
+\(K_{2,3}\). If \(Q\) is a clique of \(J(G)\) consisting of
+nontriangular edges and \(|Q|\ge 10\), then
+\begin{equation}\label{eq:finite}
+                   \sum_{e\in Q}\frac{1}{6+s_G(e)}
+                     \le \frac{55}{36}.
+\end{equation}
+\end{proposition}
+
+Mark the edges of \(Q\) red and let \(r\) be the maximum red
+degree. We search for subgraphs \(F\) in which all the required
+red conflicts already hold. Any such subgraph of a realization
+has \(s_F(e)\le s_G(e)\) for every red edge, so the weight measured
+in \(F\) bounds the desired weight from above. It suffices that
+each realization have one search branch using only its edges.
+Triangles on unmarked edges are allowed.
+
+\subsection{The common completion rule}
+
+A partial graph must have maximum degree at most four, at most
+two common neighbors for every pair of vertices, and no triangular
+red edge. These conditions persist upon taking subgraphs that
+retain the red edges. Write \(A(x)\) for the current neighborhood
+of \(x\) and \(R(x)\) for its red neighbors. For distinct
+nonadjacent \(x,y\) the addition of an unmarked edge \(xy\) is
+legal exactly when the following three tests hold.
+\begin{enumerate}
+\item Both \(|A(x)|\) and \(|A(y)|\) are less than four.
+\item \(A(x)\cap R(y)=A(y)\cap R(x)=\varnothing\).
+\item For each \(z\in A(x)\) we have \(|A(z)\cap A(y)|<2\),
+and for each \(z\in A(y)\) we have \(|A(z)\cap A(x)|<2\).
+\end{enumerate}
+The second test prevents a new triangle on an old red edge. The
+third examines exactly the pairs gaining a common neighbor, since
+\(x\) becomes a common neighbor of \(y\) and each old neighbor of
+\(x\), and conversely for \(y\). To mark a new or existing edge
+\(xy\) red we also require \(A(x)\cap A(y)=\varnothing\).
+
+Once the red set is fixed, call a pair of disjoint red edges
+\emph{unsatisfied} if no edge joins their endpoint sets. Choose
+one such pair and branch on each of the four possible joining
+edges that passes the tests. If none is legal, that branch ends.
+After inserting a join remove all pairs it satisfies and repeat.
+If none remain, score the graph. Each step satisfies at least one
+additional pair, giving termination. In any realization extending
+the current graph, some join of the chosen pair must occur.
+Following such a join preserves a branch contained in the
+realization, even when one connector serves several pairs.
+
+\subsection{Maximum red degree at most two}
+
+A red matching has size at most seven, as the two ends of a fixed
+red edge have at most six further incidences with which to reach
+the other matching edges. For \(r=2\) the red components with
+edges are paths and cycles, with cycles of length at least four.
+Enumerate all multisets of such components totaling ten edges
+and, separately, eleven. Start each case with the disjoint red
+components alone. Every connector between red edges has its ends
+among the vertices already present. Apply the common completion
+rule.
+
+For a red edge \(uv\) with \(h\) unsatisfied pairs, put
+\[
+                        b=8-|A(u)|-|A(v)|.
+\]
+This is the number of available incidences at its ends. One new
+connector incident there resolves at most two of those pairs,
+since its other end has red degree at most two. Prune when
+\(h>2b\). The calculation gives no completion for eleven edges.
+Any larger clique of maximum red degree at most two would contain
+an eleven-edge subclique of maximum red degree at most two, so
+these sizes suffice.
+
+\subsection{Stars of red degree three or four}
+
+Take a vertex \(v\) of maximum red degree \(r\in\{3,4\}\). It
+cannot lie on a triangle, since two triangle edges would leave
+room for at most two red edges there. If necessary, first give
+\(v\) and then each of its neighbors degree four by adjoining
+fresh leaves with unmarked edges. These additions preserve the
+conditions and create no square, so we may work inside the
+enlarged realization without changing its weight. Its four
+neighbors, the rows \(1,2,3,4\), are independent. Set
+\(I=\{1,\ldots,r\}\) for the rows of the red spokes.
+
+Represent every further neighbor of the rows by a column with
+its nonempty set of rows. A column has at most two rows by the
+common-neighbor bound with \(v\). A pair of rows occurs at most
+once as a column since it already has common neighbor \(v\).
+Choose any subset of the six row pairs as double columns, then
+supply singleton columns until each row occurs in three columns.
+Repeated singletons denote distinct vertices. The initial graph
+has four spokes and twelve row--column incidences and is bipartite.
+Two rows have at most one common column besides \(v\), two
+columns have at most two common rows, and each column shares at
+most two neighbors with \(v\). Thus every initial graph is legal
+and \(v\) and the rows are saturated.
+
+For a column \(X\), write \(I_X\) for its row set. The candidates
+for further red edges consist of the twelve incidences and the
+column pairs \(XY\) satisfying
+\[
+                   I_X\cup I_Y\supseteq I,\qquad
+                   I_X\cap I_Y=\varnothing .
+\]
+Indeed, an edge avoiding the root and rows must conflict with
+every red spoke. Since \(r\ge 3\), neither end alone can meet all
+of \(I\), so both must be columns. The disjointness follows from
+nontriangularity.
+
+Run through the subsets of these candidates giving at least ten
+red edges in total and respecting the red degree bound \(r\).
+Process incidences before column pairs. When two selected
+incidences \(iX,jY\) are unsatisfied, insert \(XY\) at once.
+All other possible joins use a saturated row, so this join is
+forced in every realization. A selected column pair that has
+already been inserted is simply marked red. Otherwise insert it
+and mark it red. Check legality after each change. At every
+selection of size at least ten, apply the common completion rule
+and continue exploring larger selections after undoing the
+completion edges. Discard a branch if even taking all remaining
+candidates cannot bring the size to ten. The description of the
+candidates and the necessity of the early joins ensure coverage.
+
+For each \(r\) we reduce the \(2^6\) choices of double columns
+under permutations of the four rows preserving \(I\) setwise.
+Sort the entries in each pair and sort the tuple of pairs
+lexicographically. Keep the least tuple in each orbit. Row
+permutations only rename vertices, and singleton columns of each
+type can be named in any fixed order. There are 20 representatives
+for \(r=3\) and 11 for \(r=4\). For each \(r\) the sum of their
+orbit sizes is 64.
+
+\subsection{Ordering and results of the calculation}
+
+The following conventions specify the counts with multiplicity.
+They do not affect the coverage argument.
+
+\begin{enumerate}
+\item Encode a path of length \(k\) by \(2k\) and a cycle of
+length \(k\) by \(2k+1\). Generate nondecreasing sequences of
+codes of the prescribed total length and lay out the components
+in reverse code order. Use consecutive vertices and list the
+edges in path or cyclic order. There are 77 multisets for ten
+edges and 110 for eleven, including the pure matchings, which
+are discarded.
+
+\item For \(r=2\) choose a red edge maximizing \(h-2b\), taking
+the first index in a tie. If it has an unsatisfied pair, take
+the partner of least \(b\), again breaking ties by first index.
+If that partner has no room, discard the branch. If the maximizing
+edge has no unsatisfied pair, use the first unsatisfied pair in
+lexicographic order of indices.
+
+\item For a star, number the root \(0\), then the four rows, then
+the double columns in lexicographic order, followed by singleton
+columns in row order. List the spokes in row order, the incidences
+in column order and then row order within each column, and the
+candidate column pairs in lexicographic order. Select candidates
+in increasing index order, keeping red edges in selection order.
+For completion take the first unsatisfied pair in lexicographic
+order of red edge indices. In either search try the two ends of
+the first edge in their recorded order and, for each, the two
+ends of the second edge in theirs.
+
+\item At every successful leaf rebuild the whole line graph
+square from the vertex stars and check that the marked sites form
+a clique. For each unordered pair with exactly two common neighbors
+count the square it determines only if the pair contains the
+smallest vertex of the square. This selects exactly one of its
+two opposite pairs. Check independently for every marked \(ab\)
+that
+\[
+          s_F(ab)=\sum_{x\in A(a)\setminus\{b\}}
+                             \bigl(|A(x)\cap A(b)|-1\bigr).
+\]
+Indeed \(a\) is one common neighbor, and each further one closes
+a square. Every summand is zero or one and \(s_F(ab)\le 3\).
+Multiplication by \(2520\), divisible by \(6,7,8,9\), makes all
+scores integral.
+\end{enumerate}
+
+The table counts successful leaves with multiplicity. The column
+headed \emph{Tuples} counts distinct sorted tuples of square counts
+on the red edges. The maximum is the largest value of the left
+side of \eqref{eq:finite} on the indicated leaves.
+
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+\(r\) & Red edges & Leaves & Tuples & Maximum\\
+\midrule
+2 & 10 & 849         & 14 & \(121/84\) \\
+2 & 11 & 0           &  0 & --- \\
+\addlinespace
+3 & 10 & \(4{,}242\) & 59 & \(79/56\) \\
+3 & 11 & 402         & 14 & \(359/252\) \\
+3 & 12 & 20          &  4 & \(3/2\) \\
+\addlinespace
+4 & 10 & \(3{,}734\) & 66 & \(31/21\) \\
+4 & 11 & \(1{,}268\) & 29 & \(92/63\) \\
+4 & 12 & 210         & 11 & \(127/84\) \\
+4 & 13 & 8           &  1 & \(55/36\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No other sizes at least ten occur. The maximum over the
+\(10{,}733\) successful leaves proves \eqref{eq:finite}, and
+hence Proposition~\ref{prop:finite}.\hfill\(\square\)
+
+For the original application \eqref{eq:squares} gives
+\[
+     p_H(e)=\frac{1}{30-d_H(e)}\le \frac{1}{6+s_G(e)} .
+\]
+Thus a clique with at least ten sites has weight at most
+\(55/36<8/5\), and any smaller one has weight at most \(9/6\).
+This suffices for Theorem~\ref{thm:criterion} immediately after
+Lemma~\ref{lem:hubs}.
+
+\subsection{Equality and a consistency check}
+
+For equality in \eqref{eq:finite}, give \(v\) the four neighbors
+\(a,b_0,b_1,b_2\) and take two further triples \(P_i,Q_i\) indexed
+modulo three. Besides the four edges at \(v\), take for each \(i\)
+the edges
+\[
+ aP_i,\quad b_iP_i,\quad b_{i+1}Q_i,\quad b_{i+2}Q_i,\quad
+ P_iQ_i,\quad P_iQ_{i+1}.
+\]
+Mark all four root edges and all \(aP_i,b_{i+1}Q_i,P_iQ_i\), for
+a total of thirteen. The neighborhoods away from \(v,a\) are
+\[
+ \begin{aligned}
+ N(b_i)&=\{v,P_i,Q_{i+1},Q_{i+2}\},\\
+ N(P_i)&=\{a,b_i,Q_i,Q_{i+1}\},\\
+ N(Q_i)&=\{b_{i+1},b_{i+2},P_i,P_{i-1}\}.
+ \end{aligned}
+\]
+Together with \(N(a)=\{v,P_0,P_1,P_2\}\) and \(N(v)\), these
+sets intersect pairwise in at most two vertices, and the sets at
+the ends of every marked edge are disjoint.
+
+Every marked edge conflicts with each root edge other than itself.
+The edges \(aP_i\) conflict with one another and with all \(P_jQ_j\)
+through \(a\). For \(aP_i\) and \(b_{j+1}Q_j\), use \(P_i b_i\)
+when \(i=j+1\) and \(P_iQ_j\) otherwise. Two distinct edges of
+type \(b_{i+1}Q_i\) conflict since at least one of \(i+1\ne j\)
+and \(j+1\ne i\) holds. For \(b_{i+1}Q_i\) and \(P_jQ_j\), the
+vertex \(b_{i+1}\) meets \(P_j\) if \(j=i+1\) and \(Q_j\)
+otherwise. Finally two distinct \(P_iQ_i,P_jQ_j\) are joined
+by \(P_iQ_j\) or \(P_jQ_i\). The square incidence formula gives
+three squares on each root edge and on each \(aP_i\), and two
+on each \(b_{i+1}Q_i,P_iQ_i\). The verifier also checks the example
+directly. Its weight is
+\[
+                            \frac68+\frac79=\frac{55}{36}.
+\]
+
+As a separate consistency check, after scoring a leaf the verifier
+tests whether the triangles are vertex-disjoint, squares avoid
+triangles, each vertex off the triangles has at most one triangular
+neighbor, and every \(S_v\) is triangle-free. Exactly 178 leaves
+survive, 36 with \(r=3\) and 142 with \(r=4\). All have ten red
+edges, at most seven of which lie on no square. This filter never
+prunes the search for \eqref{eq:finite}.
+
+\section{Algebraic verification of the three-square patch}\label{app:polynomial}
+
+Here we give a second proof that the lists in
+Lemma~\ref{lem:patch} suffice. The relevant instance of the
+Combinatorial Nullstellensatz~\cite{alon} reduces the problem to
+one coefficient, which we compute in two ways.
+
+\subsection{A coefficient of the graph polynomial}
+
+Label the universal sites \(v1,v2,v3,v4\) by \(0,1,2,3\), in that
+order. Label the three opposite pairs of cycle edges by
+\((4,5),(6,7),(8,9)\). Write \(i\sim j\) for adjacency in
+\(J(G)[T]\). Over the rationals the graph polynomial is
+\[
+ P(x_0,\ldots,x_9)
+    =\prod_{\substack{0\le i<j\le 9\\i\sim j}}(x_j-x_i)
+    =\frac{\det(x_i^j)_{0\le i,j\le 9}}
+           {(x_5-x_4)(x_7-x_6)(x_9-x_8)} .
+\]
+Indeed, the Vandermonde determinant vanishes whenever any two
+variables coincide and is thus divisible by the product of all
+the differences. Both have degree 45 and coefficient one at the
+exponent vector \((0,1,\ldots,9)\). Canceling the three factors
+for nonedges gives \(P\) of total degree 42.
+
+We claim that
+\[
+       \left[x_0^6x_1^5x_2^4x_3^3\prod_{i=4}^{9}x_i^4\right]P=+6 .
+\]
+The first four exponents in the determinant are fixed, leaving
+\(0,1,2,7,8,9\) for the three pairs. For a pair of variables
+\(a,b\) with powers \(i<j\), combine the two orders in the
+determinant and divide by the corresponding missing factor.
+Up to the sign of the ascending order the result is
+\[
+        \frac{a^i b^j-a^j b^i}{b-a}
+               =\sum_{t=0}^{j-i-1}a^{i+t}b^{j-1-t}.
+\]
+To obtain \(a^4b^4\) the two powers must sum to nine. Thus the
+pairs must be \((0,9),(1,8),(2,7)\), each contributing one.
+The six orders have the same sign, since exchanging two blocks
+of length two is even. The order
+\((6,5,4,3,0,9,1,8,2,7)\) has 24 inversions, giving the positive
+sign claimed.
+
+\subsection{Interpolation and the lists}
+
+For completeness, suppose a polynomial \(F\) over the rationals
+has total degree \(\sum_i f_i\) and nonzero coefficient at
+\(\prod_i x_i^{f_i}\). For each \(i\), choose a set \(L_i\) of
+\(f_i+1\) distinct rationals. In variable \(x_i\) apply the
+linear functional
+\[
+ \Lambda_i(g)=
+   \sum_{a\in L_i}
+     \frac{g(a)}{\displaystyle\prod_{b\in L_i\setminus\{a\}}(a-b)} .
+\]
+For polynomials of degree at most \(f_i\) it extracts the
+coefficient of degree \(f_i\). Indeed the polynomials
+\[
+                 \prod_{b\in L_i\setminus\{a\}}\frac{x_i-b}{a-b}
+                  \qquad(a\in L_i)
+\]
+interpolate the individual point indicators. Their linear
+combination with coefficients \(g(a)\) agrees with \(g\) at
+\(f_i+1\) points, so equality follows by the root bound. Comparing
+leading coefficients gives the assertion.
+
+In the product of the functionals every monomial of \(F\) other
+than the specified one falls short of \(f_i\) in some variable,
+by the total degree bound. It is annihilated in that variable.
+The resulting sum of weighted grid values of \(F\) is therefore
+the specified nonzero coefficient. In particular \(F\) is
+nonzero somewhere on \(\prod_i L_i\).
+
+Apply this to \(P\) with
+\[
+                  (f_0,\ldots,f_9)=(6,5,4,3,4,4,4,4,4,4).
+\]
+The exponents sum to 42. Numbering colors by integers, the list
+bounds of Lemma~\ref{lem:patch} allow a subset of size \(f_i+1\)
+at every site. A nonzero value of \(P\) on their product assigns
+distinct colors to every adjacent pair, as required.
+
+\subsection{An independent integer evaluation}
+
+The verifier reconstructs the patch adjacencies from its ten host
+edges. The square counts forced by these edges, in site order,
+are \((2,2,2,0,1,1,1,1,1,1)\). It checks the exponent bounds and
+computes the coefficient both by the signed determinant expansion
+and by the following grid calculation.
+
+Take \(L_i=\{0,\ldots,f_i\}\). The weight of \(a\in L_i\) in
+\(\Lambda_i\) is
+\[
+ \frac{1}{\prod_{b\in L_i\setminus\{a\}}(a-b)}
+       =\frac{(-1)^{f_i-a}}{f_i!}\binom{f_i}{a}.
+\]
+Traverse coordinates in increasing order of \((f_i,i)\), trying
+all values in each set. Multiply by the signed binomial coefficient
+and by each factor \(x_j-x_i\) as soon as both variables in that
+factor are assigned, retaining the orientation \(i<j\). Drop a
+branch when any factor vanishes. There are 96 nonzero terms.
+Summing their integer numerators before division gives
+\[
+ \frac{14\,265\,760\,717\,209\,600}{\prod_{i=0}^9 f_i!}
+       =\frac{14\,265\,760\,717\,209\,600}{2\,377\,626\,786\,201\,600}
+       =+6 .
+\]
+
+\section*{Verification summary}
+
+Theorems~\ref{thm:main} and~\ref{thm:criterion} are proved
+analytically in the main text for all finite graphs satisfying
+their hypotheses. The companion program \texttt{verify.py} uses
+only the Python standard library, produces deterministic output,
+and performs its calculations in exact integer and rational
+arithmetic with no floating-point operations. Its finite checks
+for the two theorems include the sharp example, conflict degrees,
+the clique weight calculation, the tight-group and potential
+inequalities, the affine path bound, small exchanges and transfers,
+and explicit runs of the insertion procedure. The argument for
+arbitrary path lengths and arbitrary pairs of tests is analytic.
+
+For Lemmas~\ref{lem:hubs} and~\ref{lem:patch} the list calculations
+cover \(2{,}667\) and \(1{,}992\) subfamilies, respectively, with
+multiplicity. The checks cover terminal identifications, color
+reuse, and both possibilities for adjacency of the exterior ends.
+The program reproduces the search and equality example of
+Appendix~\ref{app:search} and both coefficient calculations of
+Appendix~\ref{app:polynomial}. It rejects all 77 negative controls
+\texttt{NC01}--\texttt{NC77} with their prescribed diagnostics.
+
+The built-in construction tests include three- and four-row hosts
+requiring one or two repetitions. In separate tests,
+\texttt{strong\_coloring(n, edges)} was run on all \(28{,}549\)
+labeled simple graphs of maximum degree at most four on zero
+through six vertices and on \(2{,}476\) structured survey inputs.
+All \(31{,}025\) assignments passed a direct check. Before adding
+an edge \(ab\) to its color class, the endpoints already used in
+that class had to avoid \(\{a,b\}\cup N_G(a)\cup N_G(b)\).
+The program's built-in survey uses first fit, separately from
+these tests of the constructor.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{alon}
+N.~Alon,
+\emph{Combinatorial Nullstellensatz},
+Combin. Probab. Comput. \textbf{8} (1999), nos.~1--2, 7--29.
+\doi{10.1017/S0963548398003411}.
+
+\bibitem{andersen}
+L.~D. Andersen,
+\emph{The strong chromatic index of a cubic graph is at most 10},
+Discrete Math. \textbf{108} (1992), nos.~1--3, 231--252.
+\doi{10.1016/0012-365X(92)90678-9}.
+
+\bibitem{bonamy}
+M.~Bonamy, T.~Perrett, and L.~Postle,
+\emph{Colouring graphs with sparse neighbourhoods: Bounds and applications},
+J. Combin. Theory Ser. B \textbf{155} (2022), 278--317.
+
+\bibitem{bruhn}
+H.~Bruhn and F.~Joos,
+\emph{A stronger bound for the strong chromatic index},
+Combin. Probab. Comput. \textbf{27} (2018), no.~1, 21--43.
+\doi{10.1017/S0963548317000244}.
+
+\bibitem{cranston}
+D.~W. Cranston,
+\emph{A strong edge-coloring of graphs with maximum degree 4 using 22 colors},
+Discrete Math. \textbf{306} (2006), no.~21, 2772--2778.
+\doi{10.1016/j.disc.2006.03.053}.
+
+\bibitem{cranston-rabern}
+D.~W. Cranston and L.~Rabern,
+\emph{Graphs with \(\chi=\Delta\) have big cliques},
+SIAM J. Discrete Math. \textbf{29} (2015), no.~4, 1792--1814.
+\doi{10.1137/130929515}.
+
+\bibitem{erdos}
+P.~Erd\H{o}s,
+\emph{Problems and results in combinatorial analysis and graph theory},
+Discrete Math. \textbf{72} (1988), nos.~1--3, 81--92.
+\doi{10.1016/0012-365X(88)90196-3}.
+
+\bibitem{erdos-nesetril}
+P.~Erd\H{o}s and J.~Ne\v{s}et\v{r}il,
+Problem, in \emph{Irregularities of Partitions}
+(G.~Hal\'asz and V.~T. S\'os, eds.), Algorithms and Combinatorics,
+vol.~8, Springer, Berlin, 1989, pp.~162--163.
+
+\bibitem{faudree}
+R.~J. Faudree, A.~Gy\'arf\'as, R.~H. Schelp, and Zs.~Tuza,
+\emph{Induced matchings in bipartite graphs},
+Discrete Math. \textbf{78} (1989), nos.~1--2, 83--87.
+
+\bibitem{hall}
+P.~Hall,
+\emph{On representatives of subsets},
+J. London Math. Soc. \textbf{s1-10} (1935), no.~1, 26--30.
+\doi{10.1112/jlms/s1-10.37.26}.
+
+\bibitem{horak}
+P.~Hor\'ak, H.~Qing, and W.~T. Trotter,
+\emph{Induced matchings in cubic graphs},
+J. Graph Theory \textbf{17} (1993), no.~2, 151--160.
+
+\bibitem{huang}
+M.~Huang, M.~Santana, and G.~Yu,
+\emph{Strong chromatic index of graphs with maximum degree four},
+Electron. J. Combin. \textbf{25} (2018), no.~3, Paper 3.31, 24~pp.
+\doi{10.37236/7016}.
+
+\bibitem{hurley}
+E.~Hurley, R.~de Joannis de Verclos, and R.~J. Kang,
+\emph{An improved procedure for colouring graphs of bounded local density},
+Adv. Combin. \textbf{2022} (2022), Paper No.~7, 33~pp.
+
+\bibitem{molloy}
+M.~Molloy and B.~Reed,
+\emph{A bound on the strong chromatic index of a graph},
+J. Combin. Theory Ser. B \textbf{69} (1997), no.~2, 103--109.
+\doi{10.1006/jctb.1996.1738}.
+
+\bibitem{mozhan}
+N.~N. Mozhan,
+\emph{The chromatic number of graphs with a density not exceeding
+two-thirds of the maximal degree} (Russian),
+Metody Diskret. Analiz. \textbf{39} (1983), 52--65.
+
+\bibitem{peng-wu}
+Q.~Peng and P.~Wu,
+\emph{The Erd\H{o}s--Ne\v{s}et\v{r}il conjecture for large maximum degree:
+exact parity-sharp strong edge coloring, reciprocal strong clique
+inequality, and induced five-cycles},
+\mbox{Zenodo}, December 2026. \doi{10.5281/zenodo.25149045}.
+
+\end{thebibliography}
+
+\end{document}

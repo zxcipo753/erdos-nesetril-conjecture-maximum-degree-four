@@ -1,0 +1,160 @@
+{
+  "title": "Proof of the Erdős–Nešetřil Conjecture at Maximum Degree Four",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-14",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "<p>We prove unconditionally that every finite simple graph G of maximum degree at most four has strong chromatic index at most 20, resolving the maximum-degree-four case of the 1985 Erdős–Nešetřil conjecture with no girth, density, bipartiteness, or connectivity hypotheses. Equality is attained by the pentagon blowup C_5[I_2]. As the core coloring engine, we establish a general 2t-coloring criterion: if a finite simple graph D satisfies Δ(D) &lt; 3t and every clique Q of D satisfies Σ_{z ∈ Q} 1/(3t - d_D(z)) ≤ 8/5, then χ(D) ≤ 2t (specializing at t = 10 to Δ(D) ≤ 24 and χ(D) ≤ 20). The proof introduces a lexicographic partition potential counting internal edges plus even-order tree components across t bipartite groups, combined with a one-witness odd-cycle expansion tree and a transfer inequality whose eligible holes are double-covered by cliques. On a minimal counterexample host G, we reduce to a 4-regular graph in which triangles are vertex-disjoint and meet no four-cycles, exclude K_{2,3} subgraphs via an auxiliary-edge coloring and Hall/counting argument, and exclude triangles in the common-neighbor graphs S_v via a K_{10} - 3K_2 list-coloring reduction. Every strong clique Q on nontriangular edges then satisfies |Q| ≤ 10 with at most 7 sites of full conflict degree 24, yielding total reciprocal weight at most 7/6 + 3/7 = 67/42 = 8/5 - 1/210 &lt; 8/5. The proof is entirely by hand and yields a polynomial-time constructive algorithm; appendices provide an independent finite-search proof of the sharp bound 55/36 &lt; 8/5 bypassing the three-square exclusion, and an algebraic Combinatorial Nullstellensatz evaluation of the three-square patch coefficient +6.</p>",
+  "subjects": [
+    {
+      "subject": "Strong edge coloring"
+    },
+    {
+      "subject": "Strong chromatic index"
+    },
+    {
+      "subject": "Erdős–Nešetřil conjecture"
+    },
+    {
+      "subject": "Maximum degree four"
+    },
+    {
+      "subject": "Induced matchings"
+    },
+    {
+      "subject": "Graph coloring"
+    },
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05C70"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/0012-365X(88)90196-3",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-article"
+      }
+    },
+    {
+      "identifier": "10.1016/j.disc.2006.03.053",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-article"
+      }
+    },
+    {
+      "identifier": "10.37236/7016",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-article"
+      }
+    },
+    {
+      "identifier": "10.1137/130929515",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-article"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.25149045",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four/releases/tag/v1.0.0",
+      "scheme": "url",
+      "relation_type": {
+        "id": "issupplementedby"
+      },
+      "resource_type": {
+        "id": "software"
+      }
+    }
+  ]
+}

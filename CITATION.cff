@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Please cite the preprint in preferred-citation when using this work."
+type: software
+title: "Proof of the Erdős–Nešetřil Conjecture at Maximum Degree Four"
+version: "1.0.0"
+date-released: "2026-12-14"
+repository-code: "https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+keywords:
+  - strong edge coloring
+  - strong chromatic index
+  - Erdős–Nešetřil conjecture
+  - maximum degree four
+  - induced matchings
+  - graph coloring
+  - "05C15"
+  - "05C70"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Proof of the Erdős–Nešetřil Conjecture at Maximum Degree Four"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  version: "1.0.0"
+  date-released: "2026-12-14"
+  license: CC-BY-4.0
+  filename: "main.pdf"

@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+release/
+
+# Local-only blind referee / audit logs (never commit)
+POSTPUB_*_LOCAL_ONLY.md
+*_LOCAL_ONLY.md
+
+# LaTeX build artifacts
+main.aux
+main.log
+main.out
+main.toc
+main.fls
+main.fdb_latexmk
+main.synctex.gz
