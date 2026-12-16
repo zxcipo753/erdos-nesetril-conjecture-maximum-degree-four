@@ -1,0 +1,59 @@
+'ErdosNesetrilDelta4.Appendix.EqualityCase.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Appendix.Obstruction.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Appendix.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Appendix.checkLeaf_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Appendix.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Appendix.finite_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Appendix.has_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_clique_card_and_weight_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_erdos_nesetril_delta_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_finite_search_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_general_2t_coloring_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_no_three_common_neighbors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_patch_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_pentagon_blowup_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_polytime_strong_20_edge_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_three_square_list_coloring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_three_squares_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_tight_group_isolated_odd_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.spec_gate_triangular_sites_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosNesetrilDelta4.Audit.verified_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Census.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Census.stuck_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Census.support_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Census.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Construct.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Patch.Frame.algebraic_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Patch.Grid.coefficient_by_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Patch.Grid.integer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.Patch.Grid.ninety_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.clique_card_and_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.erdos_nesetril_delta_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.finite_search_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.general_2t_coloring_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.no_three_common_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.patch_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.pentagon_blowup_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.polytime_strong_20_edge_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.three_square_list_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.three_squares_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.tight_group_isolated_odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetrilDelta4.triangular_sites_extension' depends on axioms: [propext, Classical.choice, Quot.sound]

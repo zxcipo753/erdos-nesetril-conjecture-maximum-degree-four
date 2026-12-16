@@ -1,0 +1,16 @@
+ErdosNesetrilDelta4 Quadruple-Kernel & nanoda_bin Verification Report
+=======================================================
+Lean version: 4.35.0
+Export SHA-256: 73586001aec4efa5843f37d7b0e98f1857b86029d367278658d84c2c58d03b63
+Exported targets: ErdosNesetrilDelta4.Appendix.EqualityCase.witness, ErdosNesetrilDelta4.Appendix.Obstruction.small, ErdosNesetrilDelta4.Appendix.capacity, ErdosNesetrilDelta4.Appendix.checkLeaf_exact, ErdosNesetrilDelta4.Appendix.endpoint_bound, ErdosNesetrilDelta4.Appendix.finite_failure, ErdosNesetrilDelta4.Appendix.has_completion, ErdosNesetrilDelta4.Audit.spec_gate_clique_card_and_weight_bound, ErdosNesetrilDelta4.Audit.spec_gate_erdos_nesetril_delta_four, ErdosNesetrilDelta4.Audit.spec_gate_finite_search_bound, ErdosNesetrilDelta4.Audit.spec_gate_general_2t_coloring_criterion, ErdosNesetrilDelta4.Audit.spec_gate_no_three_common_neighbors, ErdosNesetrilDelta4.Audit.spec_gate_patch_coefficient, ErdosNesetrilDelta4.Audit.spec_gate_pentagon_blowup_sharpness, ErdosNesetrilDelta4.Audit.spec_gate_polytime_strong_20_edge_coloring, ErdosNesetrilDelta4.Audit.spec_gate_three_square_list_coloring, ErdosNesetrilDelta4.Audit.spec_gate_three_squares_patch, ErdosNesetrilDelta4.Audit.spec_gate_tight_group_isolated_odd_cycle, ErdosNesetrilDelta4.Audit.spec_gate_triangular_sites_extension, ErdosNesetrilDelta4.Audit.verified_bundle, ErdosNesetrilDelta4.Census.expand, ErdosNesetrilDelta4.Census.stuck_impossible, ErdosNesetrilDelta4.Census.support_weight, ErdosNesetrilDelta4.Census.transfer, ErdosNesetrilDelta4.Construct.algorithm, ErdosNesetrilDelta4.Patch.Frame.algebraic_lists, ErdosNesetrilDelta4.Patch.Grid.coefficient_by_grid, ErdosNesetrilDelta4.Patch.Grid.integer_sum, ErdosNesetrilDelta4.Patch.Grid.ninety_six, ErdosNesetrilDelta4.clique_card_and_weight_bound, ErdosNesetrilDelta4.erdos_nesetril_delta_four, ErdosNesetrilDelta4.finite_search_bound, ErdosNesetrilDelta4.general_2t_coloring_criterion, ErdosNesetrilDelta4.no_three_common_neighbors, ErdosNesetrilDelta4.patch_coefficient, ErdosNesetrilDelta4.pentagon_blowup_sharpness, ErdosNesetrilDelta4.polytime_strong_20_edge_coloring, ErdosNesetrilDelta4.three_square_list_coloring, ErdosNesetrilDelta4.three_squares_patch, ErdosNesetrilDelta4.tight_group_isolated_odd_cycle, ErdosNesetrilDelta4.triangular_sites_extension
+Exported axioms: Classical.choice, Quot.sound, propext
+Total exported declarations: 23681
+leanchecker --from-export: PASS (2984.5s)
+leanchecker-paranoid --from-export: PASS (3864.6s)
+nanoda_bin: PASS (596.19s) — axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 23681 declarations with no errors

@@ -31,7 +31,7 @@
 
 \title{Proof of the Erd\H{o}s--Ne\v{s}et\v{r}il Conjecture\\at Maximum Degree Four}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 14, 2026}
+\date{December 17, 2026}
 
 \begin{document}
 \maketitle
@@ -1677,8 +1677,29 @@ that class had to avoid \(\{a,b\}\cup N_G(a)\cup N_G(b)\).
 The program's built-in survey uses first fit, separately from
 these tests of the constructor.
 
+\paragraph{Formal verification in Lean~4.}
+The entire proof, including Theorems~\ref{thm:main}
+and~\ref{thm:criterion}, Lemmas~\ref{lem:hubs} and~\ref{lem:patch},
+the polynomial-time strong $20$-edge-coloring algorithm of
+Section~\ref{sec:algorithm}, and Appendices~\ref{app:search}
+and~\ref{app:polynomial}, has been formally verified in Lean~4
+(\texttt{v4.35.0} with Mathlib) across \(158\) source files
+(\(21{,}756\) lines) in the companion \texttt{lean/} package.
+All \(12\) headline exports, \(12\) definitional (\texttt{rfl})
+specification gates binding directly to standard Mathlib graph
+definitions, and \(41\) explicit audit targets (bundled in
+\texttt{ErdosNesetrilDelta4.Audit.verified\_bundle}) compile with zero
+\texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and
+zero warnings, depending solely on Lean's three standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+The exported proof object (\(23{,}681\) declarations) passes four
+independent type checkers: \texttt{lake --wfail build},
+\texttt{leanchecker --from-export},
+\texttt{leanchecker-paranoid --from-export}, and the independent Rust
+kernel \texttt{nanoda\_bin} with zero errors.
+
 \paragraph{Author contributions and use of AI.}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 

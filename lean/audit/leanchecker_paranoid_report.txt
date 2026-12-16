@@ -1,0 +1,6 @@
+ErdosNesetrilDelta4 leanchecker-paranoid --from-export
+Lean v4.35.0
+Export SHA-256: 73586001aec4efa5843f37d7b0e98f1857b86029d367278658d84c2c58d03b63
+Exit code: 0
+Seconds: 3864.6
+Lean default kernel accepts the solution

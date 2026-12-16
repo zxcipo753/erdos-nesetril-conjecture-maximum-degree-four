@@ -1,7 +1,9 @@
 # Proof of the Erdős–Nešetřil Conjecture at Maximum Degree Four
 
-**Peiwei Wu and Qian Peng** · Version 1.1.0 · December 14, 2026  
-[Release v1.1.0](https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four/releases/tag/v1.1.0) · [Zenodo concept DOI 10.5281/zenodo.25164230](https://doi.org/10.5281/zenodo.25164230) · [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Supplementary Python program](verify.py)
+[![Lean 4 Quadruple-Kernel Verified](https://img.shields.io/badge/Lean%204-4%2F4%20Kernels%20%2B%20nanoda__bin-brightgreen)](lean/audit/PASS_4K_READY.md)
+
+**Peiwei Wu and Qian Peng** · Version 1.2.0 · December 17, 2026  
+[Release v1.2.0](https://github.com/zxcipo753/erdos-nesetril-conjecture-maximum-degree-four/releases/tag/v1.2.0) · [Zenodo concept DOI 10.5281/zenodo.25164230](https://doi.org/10.5281/zenodo.25164230) · [Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Supplementary Python program](verify.py) · [Lean 4 formalization](lean/)
 
 ## Main results
 
@@ -34,6 +36,18 @@ OMP_NUM_THREADS=1 python3 -W error -I -B verify.py --mode primary
 
 The script checks the sharp $20$-clique witness, degree and potential inequalities, small exchanges and transfers, Hall subfamilies ($2{,}667$ for Lemma 4 and $1{,}992$ for Lemma 5), all $10{,}733$ successful leaves and the $13$-edge equality example of Appendix A, both determinant and $96$-term grid evaluations of coefficient $+6$ in Appendix B, the constructive algorithm `strong_coloring(n, edges)`, and $77$ negative controls (`NC01`–`NC77`), exiting `0` with `PASS` and deterministic stdout SHA-256 `bc93cc8053a52e206ddfe3c2a2a720d58523cf0b70241ae5385e4237c3a5065b`.
 
+## Formal verification in Lean 4
+
+The companion [`lean/`](lean/) directory contains a complete end-to-end Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib `56a00585`) across **158 `.lean` files (21,756 lines)** covering all **12 headline theorems**, **12 immutable native Mathlib `rfl` Spec-Gates**, and **41 explicit audit targets** (`ErdosNesetrilDelta4.Audit.verified_bundle`), with `0 sorry`, `0 admit`, `0 custom axioms`, `0 native_decide`, and `0 warnings`, depending solely on `[propext, Classical.choice, Quot.sound]`.
+
+All 23,681 exported declarations pass four independent kernels (`lean/audit/PASS_4K_READY.md`):
+- `lake --wfail build ErdosNesetrilDelta4` — PASS (`0` warnings)
+- `leanchecker --from-export` — PASS
+- `leanchecker-paranoid --from-export` — PASS
+- Independent Rust kernel `nanoda_bin` — PASS (`23,681` declarations, `0` errors; raw NDJSON SHA-256 `73586001aec4efa5843f37d7b0e98f1857b86029d367278658d84c2c58d03b63`)
+
+The compressed proof export archive (`erdos_nesetril_delta4_export.ndjson.gz`, 24,530,972 bytes, SHA-256 `7fe8bdb2ede6f8ba1d27417787045fe4209a76d1ed8661aac1097ff01f999d29`) is attached as a GitHub Release `v1.2.0` asset.
+
 ## Authors and citation
 
 - **Peiwei Wu** — ORCID `0009-0008-3096-1669`
@@ -43,4 +57,4 @@ See [`CITATION.cff`](CITATION.cff) for citation metadata.
 
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
